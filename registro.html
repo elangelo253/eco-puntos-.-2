@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Crear cuenta | EcoPuntos</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+
+<body class="auth-body">
+
+
+<main class="auth-container">
+
+
+    <section class="auth-cover">
+
+        <div class="auth-cover-content">
+
+            <div class="auth-icon">
+                ♻️
+            </div>
+
+            <p class="auth-label">
+                🌱 CAMPAÑA AMBIENTAL
+            </p>
+
+            <h1>
+                EcoPuntos
+            </h1>
+
+            <p class="auth-slogan">
+                Recicla hoy, recompensa el mañana.
+            </p>
+
+            <div class="auth-benefits">
+
+                <p>♻️ Registra reciclajes</p>
+                <p>⭐ Gana EcoPuntos</p>
+                <p>🏅 Desbloquea insignias</p>
+                <p>🌎 Ayuda al planeta</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="auth-form-side">
+
+        <div class="auth-card">
+
+
+            <p class="small-title">
+                👤 NUEVA CUENTA
+            </p>
+
+
+            <h2>
+                Crear cuenta
+            </h2>
+
+
+            <p class="muted">
+                Regístrate para comenzar en EcoPuntos.
+            </p>
+
+
+
+            <form id="registerForm">
+
+
+                <label for="nombre">
+                    Nombre completo
+                </label>
+
+                <input
+                    id="nombre"
+                    type="text"
+                    placeholder="Ej.: Angelo David"
+                    required
+                >
+
+
+
+                <label for="correo">
+                    Correo electrónico
+                </label>
+
+                <input
+                    id="correo"
+                    type="email"
+                    placeholder="correo@gmail.com"
+                    required
+                >
+
+
+
+                <label for="ciudad">
+                    Ciudad
+                </label>
+
+                <input
+                    id="ciudad"
+                    type="text"
+                    placeholder="Ej.: Bogotá"
+                    required
+                >
+
+
+
+                <label for="password">
+                    Contraseña
+                </label>
+
+                <div class="password-box">
+
+                    <input
+                        id="password"
+                        type="password"
+                        minlength="6"
+                        placeholder="Mínimo 6 caracteres"
+                        required
+                    >
+
+                    <button
+                        id="verPassword"
+                        class="eye-button"
+                        type="button"
+                    >
+                        👁️
+                    </button>
+
+                </div>
+
+
+
+                <label for="confirmar">
+                    Confirmar contraseña
+                </label>
+
+                <input
+                    id="confirmar"
+                    type="password"
+                    minlength="6"
+                    placeholder="Repite la contraseña"
+                    required
+                >
+
+
+
+                <button
+                    id="crearCuentaButton"
+                    type="submit"
+                    class="main-button full"
+                >
+                    Crear cuenta
+                </button>
+
+
+            </form>
+
+
+
+            <div
+                id="mensaje"
+                class="notice hidden"
+            ></div>
+
+
+
+            <p class="change-page">
+
+                ¿Ya tienes una cuenta?
+
+                <a href="login.html">
+                    Iniciar sesión
+                </a>
+
+            </p>
+
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<script type="module">
+
+/* =========================================
+   FIREBASE
+========================================= */
+
+import {
+    auth,
+    db
+} from "./firebase.js";
+
+
+import {
+    createUserWithEmailAndPassword,
+    signOut
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
+
+import {
+    doc,
+    setDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+
+console.log(
+    "🔥 Registro conectado a Firebase"
+);
+
+
+/* =========================================
+   ELEMENTOS
+========================================= */
+
+const formulario =
+    document.getElementById(
+        "registerForm"
+    );
+
+
+const nombreInput =
+    document.getElementById(
+        "nombre"
+    );
+
+
+const correoInput =
+    document.getElementById(
+        "correo"
+    );
+
+
+const ciudadInput =
+    document.getElementById(
+        "ciudad"
+    );
+
+
+const passwordInput =
+    document.getElementById(
+        "password"
+    );
+
+
+const confirmarInput =
+    document.getElementById(
+        "confirmar"
+    );
+
+
+const verPassword =
+    document.getElementById(
+        "verPassword"
+    );
+
+
+const mensaje =
+    document.getElementById(
+        "mensaje"
+    );
+
+
+const crearCuentaButton =
+    document.getElementById(
+        "crearCuentaButton"
+    );
+
+
+/* =========================================
+   MOSTRAR CONTRASEÑA
+========================================= */
+
+verPassword.addEventListener(
+    "click",
+    function () {
+
+        const mostrar =
+            passwordInput.type ===
+            "password";
+
+
+        passwordInput.type =
+            mostrar
+                ? "text"
+                : "password";
+
+
+        confirmarInput.type =
+            mostrar
+                ? "text"
+                : "password";
+
+
+        verPassword.textContent =
+            mostrar
+                ? "🙈"
+                : "👁️";
+
+    }
+);
+
+
+/* =========================================
+   MENSAJES
+========================================= */
+
+function mostrarMensaje(
+    texto,
+    tipo
+) {
+
+    mensaje.textContent =
+        texto;
+
+
+    mensaje.className =
+        "notice " + tipo;
+
+}
+
+
+/* =========================================
+   CREAR CUENTA
+========================================= */
+
+formulario.addEventListener(
+    "submit",
+    async function (event) {
+
+        event.preventDefault();
+
+
+        const nombre =
+            nombreInput
+                .value
+                .trim();
+
+
+        const correo =
+            correoInput
+                .value
+                .trim()
+                .toLowerCase();
+
+
+        const ciudad =
+            ciudadInput
+                .value
+                .trim();
+
+
+        const password =
+            passwordInput.value;
+
+
+        const confirmar =
+            confirmarInput.value;
+
+
+        if (
+            !nombre ||
+            !correo ||
+            !ciudad ||
+            !password ||
+            !confirmar
+        ) {
+
+            mostrarMensaje(
+                "❌ Completa todos los campos.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (
+            password.length < 6
+        ) {
+
+            mostrarMensaje(
+                "❌ Firebase exige una contraseña de mínimo 6 caracteres.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (
+            password !== confirmar
+        ) {
+
+            mostrarMensaje(
+                "❌ Las contraseñas no coinciden.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        try {
+
+            crearCuentaButton.disabled =
+                true;
+
+
+            crearCuentaButton.textContent =
+                "Creando cuenta...";
+
+
+            /* =================================
+               1. CREAR USUARIO EN AUTH
+            ================================= */
+
+            const credencial =
+                await createUserWithEmailAndPassword(
+
+                    auth,
+                    correo,
+                    password
+
+                );
+
+
+            const usuario =
+                credencial.user;
+
+
+            console.log(
+                "✅ Usuario creado:",
+                usuario.uid
+            );
+
+
+            /* =================================
+               2. GUARDAR PERFIL EN FIRESTORE
+            ================================= */
+
+            await setDoc(
+
+                doc(
+                    db,
+                    "usuarios",
+                    usuario.uid
+                ),
+
+                {
+
+                    uid:
+                        usuario.uid,
+
+                    nombre:
+                        nombre,
+
+                    correo:
+                        correo,
+
+                    ciudad:
+                        ciudad,
+
+                    puntos:
+                        0,
+
+                    reciclados:
+                        0,
+
+                    co2:
+                        0,
+
+                    materiales: {
+
+                        plastico:
+                            0,
+
+                        papel:
+                            0,
+
+                        carton:
+                            0,
+
+                        vidrio:
+                            0,
+
+                        lata:
+                            0
+
+                    },
+
+                    retosReclamados:
+                        [],
+
+                    oscuro:
+                        false,
+
+                    creadoEn:
+                        serverTimestamp()
+
+                }
+
+            );
+
+
+            console.log(
+                "✅ Perfil guardado en Firestore"
+            );
+
+
+            /* =================================
+               3. CERRAR SESIÓN
+               PARA IR AL LOGIN
+            ================================= */
+
+            await signOut(
+                auth
+            );
+
+
+            mostrarMensaje(
+                "✅ Cuenta creada correctamente. Abriendo el login...",
+                "success"
+            );
+
+
+            setTimeout(
+                function () {
+
+                    window.location.href =
+                        "login.html";
+
+                },
+                900
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "Error Firebase:",
+                error
+            );
+
+
+            let texto =
+                "❌ No se pudo crear la cuenta.";
+
+
+            if (
+                error.code ===
+                "auth/email-already-in-use"
+            ) {
+
+                texto =
+                    "❌ Ese correo ya está registrado.";
+
+            }
+
+
+            if (
+                error.code ===
+                "auth/invalid-email"
+            ) {
+
+                texto =
+                    "❌ El correo electrónico no es válido.";
+
+            }
+
+
+            if (
+                error.code ===
+                "auth/weak-password"
+            ) {
+
+                texto =
+                    "❌ La contraseña es demasiado débil.";
+
+            }
+
+
+            if (
+                error.code ===
+                "auth/network-request-failed"
+            ) {
+
+                texto =
+                    "❌ No hay conexión con Firebase.";
+
+            }
+
+
+            if (
+                error.code ===
+                "permission-denied"
+            ) {
+
+                texto =
+                    "❌ Firestore rechazó el registro. Revisa las reglas.";
+
+            }
+
+
+            mostrarMensaje(
+                texto,
+                "error"
+            );
+
+
+            crearCuentaButton.disabled =
+                false;
+
+
+            crearCuentaButton.textContent =
+                "Crear cuenta";
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,3041 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Administración | EcoPuntos
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="styles.css"
+    >
+
+
+    <style>
+
+        /* =========================================
+           PANEL ADMINISTRADOR
+        ========================================= */
+
+        body {
+            margin: 0;
+            background: #f4f8f4;
+            color: #17211a;
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+        }
+
+
+        body.dark {
+            background: #101713;
+            color: #f2f7f3;
+        }
+
+
+        .admin-header {
+            background: #1f7a38;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow:
+                0 3px 12px
+                rgba(0,0,0,.15);
+        }
+
+
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        .admin-brand h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+
+        .admin-brand p {
+            margin: 3px 0 0;
+            opacity: .85;
+            font-size: 13px;
+        }
+
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+
+        .admin-button {
+            border: none;
+            border-radius: 10px;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+
+        .admin-button.light {
+            background: white;
+            color: #1f7a38;
+        }
+
+
+        .admin-button.dark-button {
+            background: #145928;
+            color: white;
+        }
+
+
+        .admin-main {
+            width: min(
+                1200px,
+                92%
+            );
+            margin: 36px auto 70px;
+        }
+
+
+        .admin-welcome {
+            margin-bottom: 32px;
+        }
+
+
+        .admin-label {
+            color: #1f7a38;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+
+        body.dark .admin-label {
+            color: #7de291;
+        }
+
+
+        .admin-welcome h2 {
+            font-size: clamp(
+                30px,
+                5vw,
+                48px
+            );
+            margin: 8px 0;
+        }
+
+
+        .admin-welcome p {
+            color: #657068;
+        }
+
+
+        body.dark .admin-welcome p {
+            color: #bac4bd;
+        }
+
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(190px, 1fr)
+                );
+            gap: 18px;
+            margin-bottom: 42px;
+        }
+
+
+        .admin-stat {
+            background: white;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow:
+                0 5px 22px
+                rgba(0,0,0,.07);
+        }
+
+
+        body.dark .admin-stat {
+            background: #18221b;
+        }
+
+
+        .admin-stat span {
+            font-size: 30px;
+        }
+
+
+        .admin-stat strong {
+            display: block;
+            margin-top: 12px;
+            font-size: 29px;
+            color: #1f7a38;
+        }
+
+
+        body.dark .admin-stat strong {
+            color: #7de291;
+        }
+
+
+        .admin-stat p {
+            margin: 5px 0 0;
+            color: #69746c;
+        }
+
+
+        body.dark .admin-stat p {
+            color: #b5c0b8;
+        }
+
+
+        .admin-section {
+            margin-top: 45px;
+        }
+
+
+        .admin-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 16px;
+        }
+
+
+        .admin-section-header h2 {
+            margin: 0 0 5px;
+            font-size: 27px;
+        }
+
+
+        .admin-section-header p {
+            margin: 0;
+            color: #68736b;
+        }
+
+
+        body.dark
+        .admin-section-header p {
+            color: #b5c0b8;
+        }
+
+
+        .admin-table-box {
+            width: 100%;
+            overflow-x: auto;
+            background: white;
+            border-radius: 18px;
+            box-shadow:
+                0 5px 22px
+                rgba(0,0,0,.07);
+        }
+
+
+        body.dark
+        .admin-table-box {
+            background: #18221b;
+        }
+
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+
+        .admin-table th {
+            text-align: left;
+            background: #eaf5ec;
+            color: #195f2d;
+            padding: 15px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+
+        body.dark
+        .admin-table th {
+            background: #213329;
+            color: #8beb9e;
+        }
+
+
+        .admin-table td {
+            padding: 15px;
+            border-top:
+                1px solid
+                #e7ece8;
+            font-size: 14px;
+        }
+
+
+        body.dark
+        .admin-table td {
+            border-color: #2b382f;
+        }
+
+
+        .admin-table tr:hover {
+            background:
+                rgba(
+                    31,
+                    122,
+                    56,
+                    .04
+                );
+        }
+
+
+        .admin-badge {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #e4f5e8;
+            color: #19632e;
+        }
+
+
+        body.dark
+        .admin-badge {
+            background: #25452e;
+            color: #a2efb1;
+        }
+
+
+        .admin-ranking {
+            display: grid;
+            gap: 10px;
+        }
+
+
+        .admin-ranking-row {
+            display: grid;
+            grid-template-columns:
+                60px
+                1fr
+                auto;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 15px 18px;
+            border-radius: 13px;
+            box-shadow:
+                0 3px 14px
+                rgba(0,0,0,.05);
+        }
+
+
+        body.dark
+        .admin-ranking-row {
+            background: #18221b;
+        }
+
+
+        .admin-ranking-position {
+            font-size: 23px;
+            text-align: center;
+        }
+
+
+        .admin-loading {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+
+        .admin-loading-box {
+            max-width: 500px;
+        }
+
+
+        .admin-loading-icon {
+            font-size: 58px;
+            margin-bottom: 15px;
+        }
+
+
+        .admin-loading h1 {
+            margin-bottom: 10px;
+        }
+
+
+        .admin-loading p {
+            color: #667069;
+        }
+
+
+        body.dark
+        .admin-loading p {
+            color: #bac4bd;
+        }
+
+
+        #adminContent {
+            display: none;
+        }
+
+
+        .admin-empty {
+            padding: 30px;
+            text-align: center;
+            color: #6b746e;
+        }
+
+
+        body.dark
+        .admin-empty {
+            color: #bdc6bf;
+        }
+
+
+        .admin-footer {
+            margin-top: 60px;
+            text-align: center;
+            color: #6b746e;
+            padding-bottom: 30px;
+        }
+
+
+        body.dark
+        .admin-footer {
+            color: #bdc6bf;
+        }
+
+
+        @media (
+            max-width: 700px
+        ) {
+
+            .admin-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+
+            .admin-actions {
+                width: 100%;
+            }
+
+
+            .admin-actions button {
+                flex: 1;
+            }
+
+
+            .admin-ranking-row {
+                grid-template-columns:
+                    45px
+                    1fr;
+            }
+
+
+            .admin-ranking-points {
+                grid-column:
+                    2;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     PANTALLA DE COMPROBACIÓN
+========================================= -->
+
+<section
+    id="adminLoading"
+    class="admin-loading"
+>
+
+    <div class="admin-loading-box">
+
+        <div class="admin-loading-icon">
+            🔐
+        </div>
+
+        <h1>
+            Verificando acceso
+        </h1>
+
+        <p>
+            EcoPuntos está comprobando
+            tus permisos de administrador...
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     PANEL ADMIN
+========================================= -->
+
+<div id="adminContent">
+
+
+    <!-- HEADER -->
+
+    <header class="admin-header">
+
+
+        <div class="admin-brand">
+
+            <div style="font-size:35px;">
+                🌱
+            </div>
+
+
+            <div>
+
+                <h1>
+                    EcoPuntos Admin
+                </h1>
+
+                <p>
+                    Panel de administración
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-actions">
+
+
+            <button
+                id="goAppButton"
+                class="admin-button light"
+                type="button"
+            >
+                🌱 Ir a EcoPuntos
+            </button>
+
+
+            <button
+                id="darkButton"
+                class="admin-button dark-button"
+                type="button"
+            >
+                🌙
+            </button>
+
+
+            <button
+                id="logoutButton"
+                class="admin-button light"
+                type="button"
+            >
+                🚪 Salir
+            </button>
+
+
+        </div>
+
+
+    </header>
+
+
+
+    <!-- CONTENIDO -->
+
+    <main class="admin-main">
+
+
+        <!-- BIENVENIDA -->
+
+        <section class="admin-welcome">
+
+            <span class="admin-label">
+                👨‍💼 ADMINISTRACIÓN
+            </span>
+
+
+            <h2>
+
+                Hola,
+
+                <span id="adminName">
+                    Administrador
+                </span>
+
+                👋
+
+            </h2>
+
+
+            <p>
+                Consulta el estado general
+                de la comunidad EcoPuntos.
+            </p>
+
+        </section>
+
+
+
+        <!-- ESTADÍSTICAS -->
+
+        <section class="admin-stats">
+
+
+            <article class="admin-stat">
+
+                <span>
+                    👥
+                </span>
+
+                <strong id="totalUsers">
+                    0
+                </strong>
+
+                <p>
+                    Usuarios registrados
+                </p>
+
+            </article>
+
+
+
+            <article class="admin-stat">
+
+                <span>
+                    🧾
+                </span>
+
+                <strong id="totalRecords">
+                    0
+                </strong>
+
+                <p>
+                    Registros de reciclaje
+                </p>
+
+            </article>
+            <article class="admin-stat">
+
+    <span>
+        🟡
+    </span>
+
+    <strong id="pendingRecords">
+        0
+    </strong>
+
+    <p>
+        Solicitudes pendientes
+    </p>
+
+</article>
+
+
+
+            <article class="admin-stat">
+
+                <span>
+                    ♻️
+                </span>
+
+                <strong id="totalObjects">
+                    0
+                </strong>
+
+                <p>
+                    Objetos reciclados
+                </p>
+
+            </article>
+
+
+
+            <article class="admin-stat">
+
+                <span>
+                    ⭐
+                </span>
+
+                <strong id="totalPoints">
+                    0
+                </strong>
+
+                <p>
+                    EcoPuntos acumulados
+                </p>
+
+            </article>
+
+
+
+            <article class="admin-stat">
+
+                <span>
+                    🌎
+                </span>
+
+                <strong id="totalCo2">
+                    0 kg
+                </strong>
+
+                <p>
+                    CO₂ estimado
+                </p>
+
+            </article>
+
+
+        </section>
+
+
+
+        <!-- USUARIOS -->
+
+        <section class="admin-section">
+
+
+            <div class="admin-section-header">
+
+                <div>
+
+                    <h2>
+                        👥 Usuarios
+                    </h2>
+
+                    <p>
+                        Personas registradas en EcoPuntos.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-table-box">
+
+                <table class="admin-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Nombre
+                            </th>
+
+                            <th>
+                                Correo
+                            </th>
+
+                            <th>
+                                Ciudad
+                            </th>
+
+                            <th>
+                                Puntos
+                            </th>
+
+                            <th>
+                                Reciclados
+                            </th>
+
+                            <th>
+                                Nivel
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="usersTable">
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- RECICLAJES -->
+
+        <section class="admin-section">
+
+
+            <div class="admin-section-header">
+
+                <div>
+
+                    <h2>
+                        ♻️ Últimos reciclajes
+                    </h2>
+
+                    <p>
+                        Actividad registrada
+                        por los usuarios.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-table-box">
+
+                <table class="admin-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Usuario
+                            </th>
+
+                            <th>
+                                Material
+                            </th>
+
+                            <th>
+                                Cantidad
+                            </th>
+
+                            <th>
+                                Puntos
+                            </th>
+
+                            <th>
+    CO₂
+</th>
+
+<th>
+    Fecha
+</th>
+
+<th>
+    Estado / Acciones
+</th>
+                            
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="recyclingTable">
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- RANKING -->
+
+        <section class="admin-section">
+
+
+            <div class="admin-section-header">
+
+                <div>
+
+                    <h2>
+                        🏆 Ranking
+                    </h2>
+
+                    <p>
+                        Usuarios con más EcoPuntos.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="rankingList"
+                class="admin-ranking"
+            ></div>
+
+
+        </section>
+
+
+
+        <footer class="admin-footer">
+
+            🌱 EcoPuntos —
+            Recicla hoy, recompensa el mañana.
+
+        </footer>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================
+     FIREBASE
+========================================= -->
+
+<script type="module">
+
+
+/* =========================================
+   IMPORTAR FIREBASE
+========================================= */
+
+import {
+    auth,
+    db
+} from "./firebase.js";
+
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
+
+import {
+    doc,
+    getDoc,
+    getDocs,
+    collection,
+    runTransaction,
+    serverTimestamp,
+    increment
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+
+console.log(
+    "👨‍💼 Panel administrador cargado"
+);
+
+
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+let usuarioActual =
+    null;
+
+
+let usuarios =
+    [];
+
+
+let reciclajes =
+    [];
+
+
+let oscuro =
+    localStorage.getItem(
+        "ecoPuntosAdminOscuro"
+    )
+    ===
+    "true";
+
+
+
+/* =========================================
+   ELEMENTOS
+========================================= */
+
+const loading =
+    document.getElementById(
+        "adminLoading"
+    );
+
+
+const contenido =
+    document.getElementById(
+        "adminContent"
+    );
+
+
+const darkButton =
+    document.getElementById(
+        "darkButton"
+    );
+
+
+
+/* =========================================
+   COMPROBAR AUTENTICACIÓN
+========================================= */
+
+onAuthStateChanged(
+
+    auth,
+
+    async function (
+        usuario
+    ) {
+
+
+        if (!usuario) {
+
+
+            console.log(
+                "❌ No hay sesión"
+            );
+
+
+            window.location.replace(
+                "login.html"
+            );
+
+
+            return;
+
+        }
+
+
+        usuarioActual =
+            usuario;
+
+
+        console.log(
+            "✅ Usuario autenticado:",
+            usuario.uid
+        );
+
+
+        try {
+
+
+            const esAdministrador =
+                await comprobarAdmin(
+                    usuario.uid
+                );
+
+
+            if (
+                !esAdministrador
+            ) {
+
+
+                console.log(
+                    "⛔ Acceso denegado"
+                );
+
+
+                alert(
+                    "⛔ Esta cuenta no tiene permisos de administrador."
+                );
+
+
+                window.location.replace(
+                    "index.html"
+                );
+
+
+                return;
+
+            }
+
+
+            console.log(
+                "✅ Administrador verificado"
+            );
+
+
+            await iniciarPanel();
+
+
+        } catch (error) {
+
+
+            console.error(
+                "🔥 Error verificando administrador:",
+                error
+            );
+
+
+            alert(
+                "No fue posible comprobar los permisos de administrador."
+            );
+
+
+            window.location.replace(
+                "index.html"
+            );
+
+        }
+
+    }
+
+);
+
+
+
+/* =========================================
+   COMPROBAR ADMIN
+========================================= */
+
+async function comprobarAdmin(
+    uid
+) {
+
+
+    const referencia =
+        doc(
+            db,
+            "admins",
+            uid
+        );
+
+
+    const documento =
+        await getDoc(
+            referencia
+        );
+
+
+    return documento.exists();
+
+}
+
+
+
+/* =========================================
+   INICIAR PANEL
+========================================= */
+
+async function iniciarPanel() {
+
+
+    aplicarOscuro();
+
+
+    await cargarAdministrador();
+
+
+    await Promise.all([
+
+        cargarUsuarios(),
+
+        cargarReciclajes()
+
+    ]);
+
+
+    calcularEstadisticas();
+
+
+    mostrarUsuarios();
+
+
+    mostrarReciclajes();
+
+
+    mostrarRanking();
+
+
+    loading.style.display =
+        "none";
+
+
+    contenido.style.display =
+        "block";
+
+
+    console.log(
+        "✅ Panel administrador funcionando"
+    );
+
+}
+
+
+
+/* =========================================
+   ADMINISTRADOR
+========================================= */
+
+async function cargarAdministrador() {
+
+
+    try {
+
+
+        const referencia =
+            doc(
+                db,
+                "admins",
+                usuarioActual.uid
+            );
+
+
+        const documento =
+            await getDoc(
+                referencia
+            );
+
+
+        if (
+            documento.exists()
+        ) {
+
+
+            const datos =
+                documento.data();
+
+
+            document
+                .getElementById(
+                    "adminName"
+                )
+                .textContent =
+
+                datos.nombre ||
+                "Administrador";
+
+        }
+
+
+    } catch (error) {
+
+
+        console.error(
+            "Error cargando administrador:",
+            error
+        );
+
+    }
+
+}
+
+
+
+/* =========================================
+   CARGAR USUARIOS
+========================================= */
+
+async function cargarUsuarios() {
+
+
+    const resultado =
+        await getDocs(
+
+            collection(
+                db,
+                "usuarios"
+            )
+
+        );
+
+
+    usuarios =
+        [];
+
+
+    resultado.forEach(
+
+        function (
+            documento
+        ) {
+
+
+            usuarios.push({
+
+                uid:
+                    documento.id,
+
+                ...documento.data()
+
+            });
+
+        }
+
+    );
+
+
+    console.log(
+        "👥 Usuarios:",
+        usuarios.length
+    );
+
+}
+
+
+
+/* =========================================
+   CARGAR RECICLAJES
+========================================= */
+
+async function cargarReciclajes() {
+
+
+    const resultado =
+        await getDocs(
+
+            collection(
+                db,
+                "reciclajes"
+            )
+
+        );
+
+
+    reciclajes =
+        [];
+
+
+    resultado.forEach(
+
+        function (
+            documento
+        ) {
+
+
+            reciclajes.push({
+
+                id:
+                    documento.id,
+
+                ...documento.data()
+
+            });
+
+        }
+
+    );
+
+
+    reciclajes.sort(
+
+    function (
+        a,
+        b
+    ) {
+
+        const prioridad = {
+
+            pendiente: 0,
+
+            aprobado: 1,
+
+            rechazado: 2
+
+        };
+
+
+        const estadoA =
+            a.estado ||
+            "aprobado";
+
+
+        const estadoB =
+            b.estado ||
+            "aprobado";
+
+
+        const prioridadA =
+            prioridad[estadoA] ?? 3;
+
+
+        const prioridadB =
+            prioridad[estadoB] ?? 3;
+
+
+        /* PRIMERO ORDENAMOS POR ESTADO */
+
+        if (
+            prioridadA !==
+            prioridadB
+        ) {
+
+            return (
+                prioridadA -
+                prioridadB
+            );
+
+        }
+
+
+        /* SI TIENEN EL MISMO ESTADO,
+           MOSTRAMOS PRIMERO EL MÁS RECIENTE */
+
+        const fechaA =
+            a.fecha?.toMillis
+                ?
+                a.fecha.toMillis()
+                :
+                0;
+
+
+        const fechaB =
+            b.fecha?.toMillis
+                ?
+                b.fecha.toMillis()
+                :
+                0;
+
+
+        return (
+            fechaB -
+            fechaA
+        );
+
+    }
+
+);
+
+
+    console.log(
+        "♻️ Reciclajes:",
+        reciclajes.length
+    );
+
+}
+
+
+
+/* =========================================
+   ESTADÍSTICAS
+========================================= */
+
+function calcularEstadisticas() {
+
+
+    const totalUsuarios =
+        usuarios.length;
+
+
+    const totalRegistros =
+        reciclajes.length;
+const pendientes =
+    reciclajes.filter(
+
+        function (reciclaje) {
+
+            return (
+                reciclaje.estado ===
+                "pendiente"
+            );
+
+        }
+
+    ).length;
+
+
+    let objetos =
+        0;
+
+
+    let puntos =
+        0;
+
+
+    let co2 =
+        0;
+
+
+    usuarios.forEach(
+
+        function (
+            usuario
+        ) {
+
+
+            objetos +=
+                Number(
+                    usuario.reciclados || 0
+                );
+
+
+            puntos +=
+                Number(
+                    usuario.puntos || 0
+                );
+
+
+            co2 +=
+                Number(
+                    usuario.co2 || 0
+                );
+
+        }
+
+    );
+
+
+    document
+        .getElementById(
+            "totalUsers"
+        )
+        .textContent =
+        totalUsuarios;
+
+
+    document
+        .getElementById(
+            "totalRecords"
+        )
+        .textContent =
+        totalRegistros;
+        document
+    .getElementById(
+        "pendingRecords"
+    )
+    .textContent =
+    pendientes;
+
+
+    document
+        .getElementById(
+            "totalObjects"
+        )
+        .textContent =
+        objetos;
+
+
+    document
+        .getElementById(
+            "totalPoints"
+        )
+        .textContent =
+        puntos;
+
+
+    document
+        .getElementById(
+            "totalCo2"
+        )
+        .textContent =
+        co2.toFixed(1)
+        +
+        " kg";
+
+}
+
+
+
+/* =========================================
+   NIVEL
+========================================= */
+
+function obtenerNivel(
+    puntos
+) {
+
+
+    puntos =
+        Number(
+            puntos || 0
+        );
+
+
+    if (
+        puntos >=
+        1000
+    ) {
+
+        return "🏆 EcoMaster";
+
+    }
+
+
+    if (
+        puntos >=
+        600
+    ) {
+
+        return "🌎 Guardián";
+
+    }
+
+
+    if (
+        puntos >=
+        300
+    ) {
+
+        return "🌳 Héroe Verde";
+
+    }
+
+
+    if (
+        puntos >=
+        100
+    ) {
+
+        return "🌿 EcoAprendiz";
+
+    }
+
+
+    return "🌱 Novato";
+
+}
+
+
+
+/* =========================================
+   TABLA USUARIOS
+========================================= */
+
+function mostrarUsuarios() {
+
+
+    const tabla =
+        document.getElementById(
+            "usersTable"
+        );
+
+
+    tabla.innerHTML =
+        "";
+
+
+    const usuariosOrdenados =
+        [...usuarios]
+            .sort(
+
+                function (
+                    a,
+                    b
+                ) {
+
+
+                    return (
+
+                        Number(
+                            b.puntos || 0
+                        )
+
+                        -
+
+                        Number(
+                            a.puntos || 0
+                        )
+
+                    );
+
+                }
+
+            );
+
+
+    usuariosOrdenados.forEach(
+
+        function (
+            usuario
+        ) {
+
+
+            const fila =
+                document.createElement(
+                    "tr"
+                );
+
+
+            agregarCelda(
+                fila,
+                usuario.nombre ||
+                "EcoUsuario"
+            );
+
+
+            agregarCelda(
+                fila,
+                usuario.correo ||
+                "Sin correo"
+            );
+
+
+            agregarCelda(
+                fila,
+                usuario.ciudad ||
+                "Sin ciudad"
+            );
+
+
+            agregarCelda(
+                fila,
+                String(
+                    Number(
+                        usuario.puntos || 0
+                    )
+                )
+            );
+
+
+            agregarCelda(
+                fila,
+                String(
+                    Number(
+                        usuario.reciclados || 0
+                    )
+                )
+            );
+
+
+            const nivelCelda =
+                document.createElement(
+                    "td"
+                );
+
+
+            const nivel =
+                document.createElement(
+                    "span"
+                );
+
+
+            nivel.className =
+                "admin-badge";
+
+
+            nivel.textContent =
+                obtenerNivel(
+                    usuario.puntos
+                );
+
+
+            nivelCelda.appendChild(
+                nivel
+            );
+
+
+            fila.appendChild(
+                nivelCelda
+            );
+
+
+            tabla.appendChild(
+                fila
+            );
+
+        }
+
+    );
+
+
+    if (
+        usuariosOrdenados.length ===
+        0
+    ) {
+
+
+        const fila =
+            document.createElement(
+                "tr"
+            );
+
+
+        const celda =
+            document.createElement(
+                "td"
+            );
+
+
+        celda.colSpan =
+            6;
+
+
+        celda.className =
+            "admin-empty";
+
+
+        celda.textContent =
+            "No hay usuarios registrados.";
+
+
+        fila.appendChild(
+            celda
+        );
+
+
+        tabla.appendChild(
+            fila
+        );
+
+    }
+
+}
+
+
+
+/* =========================================
+   TABLA RECICLAJES
+========================================= */
+
+function mostrarReciclajes() {
+
+    const tabla =
+        document.getElementById(
+            "recyclingTable"
+        );
+
+
+    tabla.innerHTML =
+        "";
+
+
+    reciclajes
+        .slice(0, 30)
+        .forEach(
+
+            function (reciclaje) {
+
+                const fila =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                /* USUARIO */
+
+                agregarCelda(
+
+                    fila,
+
+                    reciclaje.usuarioNombre ||
+                    obtenerNombreUsuario(
+                        reciclaje.usuarioId
+                    )
+
+                );
+
+
+                /* MATERIAL */
+
+                agregarCelda(
+
+                    fila,
+
+                    reciclaje.materialNombre ||
+                    reciclaje.material ||
+                    "Material"
+
+                );
+
+
+                /* CANTIDAD */
+
+                agregarCelda(
+
+                    fila,
+
+                    String(
+                        Number(
+                            reciclaje.cantidad || 0
+                        )
+                    )
+
+                );
+
+
+                /* PUNTOS */
+
+                agregarCelda(
+
+                    fila,
+
+                    "+" +
+                    Number(
+                        reciclaje.puntos || 0
+                    ) +
+                    " pts"
+
+                );
+
+
+                /* CO2 */
+
+                agregarCelda(
+
+                    fila,
+
+                    Number(
+                        reciclaje.co2 || 0
+                    ).toFixed(2)
+                    +
+                    " kg"
+
+                );
+
+
+                /* FECHA */
+
+                agregarCelda(
+
+                    fila,
+
+                    convertirFecha(
+                        reciclaje.fecha
+                    )
+
+                );
+
+
+                /* =========================================
+                   ESTADO / ACCIONES
+                ========================================= */
+
+                const accionesCelda =
+                    document.createElement(
+                        "td"
+                    );
+
+
+                const estadoActual =
+                    reciclaje.estado ||
+                    "aprobado";
+
+
+                const estadoTexto =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                estadoTexto.style.fontWeight =
+                    "bold";
+
+
+                estadoTexto.style.marginBottom =
+                    "8px";
+
+
+                if (
+                    estadoActual ===
+                    "pendiente"
+                ) {
+
+                    estadoTexto.textContent =
+                        "🟡 Pendiente";
+
+                }
+
+
+                else if (
+                    estadoActual ===
+                    "aprobado"
+                ) {
+
+                    estadoTexto.textContent =
+                        "🟢 Aprobado";
+
+                }
+
+
+                else if (
+                    estadoActual ===
+                    "rechazado"
+                ) {
+
+                    estadoTexto.textContent =
+                        "🔴 Rechazado";
+
+                }
+
+
+                else {
+
+                    estadoTexto.textContent =
+                        "⚪ Sin estado";
+
+                }
+
+
+                accionesCelda.appendChild(
+                    estadoTexto
+                );
+
+
+                /* BOTONES SOLO PARA PENDIENTES */
+
+                if (
+                    estadoActual ===
+                    "pendiente"
+                ) {
+
+                    const aprobar =
+                        document.createElement(
+                            "button"
+                        );
+
+
+                    aprobar.type =
+                        "button";
+
+
+                    aprobar.textContent =
+                        "✅ Aprobar";
+
+
+                    aprobar.style.marginRight =
+                        "6px";
+
+
+                    aprobar.style.marginBottom =
+                        "5px";
+
+
+                    aprobar.style.padding =
+                        "7px 10px";
+
+
+                    aprobar.style.border =
+                        "none";
+
+
+                    aprobar.style.borderRadius =
+                        "8px";
+
+
+                    aprobar.style.cursor =
+                        "pointer";
+
+
+                    aprobar.style.fontWeight =
+                        "bold";
+
+
+                    const rechazar =
+                        document.createElement(
+                            "button"
+                        );
+
+
+                    rechazar.type =
+                        "button";
+
+
+                    rechazar.textContent =
+                        "❌ Rechazar";
+
+
+                    rechazar.style.padding =
+                        "7px 10px";
+
+
+                    rechazar.style.border =
+                        "none";
+
+
+                    rechazar.style.borderRadius =
+                        "8px";
+
+
+                    rechazar.style.cursor =
+                        "pointer";
+
+
+                    rechazar.style.fontWeight =
+                        "bold";
+
+
+                    aprobar.addEventListener(
+
+                        "click",
+
+                        async function () {
+
+                            aprobar.disabled =
+                                true;
+
+                            rechazar.disabled =
+                                true;
+
+
+                            await aprobarReciclaje(
+                                reciclaje
+                            );
+
+                        }
+
+                    );
+
+
+                    rechazar.addEventListener(
+
+                        "click",
+
+                        async function () {
+
+                            aprobar.disabled =
+                                true;
+
+                            rechazar.disabled =
+                                true;
+
+
+                            await rechazarReciclaje(
+                                reciclaje
+                            );
+
+                        }
+
+                    );
+
+
+                    accionesCelda.appendChild(
+                        aprobar
+                    );
+
+
+                    accionesCelda.appendChild(
+                        rechazar
+                    );
+
+                }
+
+
+                fila.appendChild(
+                    accionesCelda
+                );
+
+
+                tabla.appendChild(
+                    fila
+                );
+
+            }
+
+        );
+
+
+    /* SI NO HAY RECICLAJES */
+
+    if (
+        reciclajes.length ===
+        0
+    ) {
+
+        const fila =
+            document.createElement(
+                "tr"
+            );
+
+
+        const celda =
+            document.createElement(
+                "td"
+            );
+
+
+        celda.colSpan =
+            7;
+
+
+        celda.className =
+            "admin-empty";
+
+
+        celda.textContent =
+            "Todavía no hay reciclajes registrados.";
+
+
+        fila.appendChild(
+            celda
+        );
+
+
+        tabla.appendChild(
+            fila
+        );
+
+    }
+
+}
+/* =========================================
+   APROBAR RECICLAJE
+========================================= */
+
+async function aprobarReciclaje(
+    reciclaje
+) {
+
+    const confirmar =
+        confirm(
+            "¿Aprobar este reciclaje?\n\n" +
+            (reciclaje.materialNombre || "Material") +
+            "\nCantidad: " +
+            reciclaje.cantidad +
+            "\nEcoPuntos: +" +
+            reciclaje.puntos
+        );
+
+
+    if (!confirmar) {
+
+        await recargarPanel();
+
+        return;
+
+    }
+
+
+    try {
+
+        const reciclajeRef =
+            doc(
+                db,
+                "reciclajes",
+                reciclaje.id
+            );
+
+
+        const usuarioRef =
+            doc(
+                db,
+                "usuarios",
+                reciclaje.usuarioId
+            );
+
+
+        await runTransaction(
+
+            db,
+
+            async function (transaction) {
+
+
+                /* LEER RECICLAJE */
+
+                const reciclajeSnap =
+                    await transaction.get(
+                        reciclajeRef
+                    );
+
+
+                if (!reciclajeSnap.exists()) {
+
+                    throw new Error(
+                        "El reciclaje no existe."
+                    );
+
+                }
+
+
+                const datosReciclaje =
+                    reciclajeSnap.data();
+
+
+                /* EVITAR APROBAR DOS VECES */
+
+                if (
+                    datosReciclaje.estado !==
+                    "pendiente"
+                ) {
+
+                    throw new Error(
+                        "Este reciclaje ya fue revisado."
+                    );
+
+                }
+
+
+                /* LEER USUARIO */
+
+                const usuarioSnap =
+                    await transaction.get(
+                        usuarioRef
+                    );
+
+
+                if (!usuarioSnap.exists()) {
+
+                    throw new Error(
+                        "El usuario no existe."
+                    );
+
+                }
+
+
+                const datosUsuario =
+                    usuarioSnap.data();
+
+
+                const material =
+                    datosReciclaje.material;
+
+
+                const cantidad =
+                    Number(
+                        datosReciclaje.cantidad || 0
+                    );
+
+
+                const puntos =
+                    Number(
+                        datosReciclaje.puntos || 0
+                    );
+
+
+                const co2 =
+                    Number(
+                        datosReciclaje.co2 || 0
+                    );
+
+
+                const materialesActuales = {
+
+                    plastico:
+                        Number(
+                            datosUsuario.materiales?.plastico || 0
+                        ),
+
+                    papel:
+                        Number(
+                            datosUsuario.materiales?.papel || 0
+                        ),
+
+                    carton:
+                        Number(
+                            datosUsuario.materiales?.carton || 0
+                        ),
+
+                    vidrio:
+                        Number(
+                            datosUsuario.materiales?.vidrio || 0
+                        ),
+
+                    lata:
+                        Number(
+                            datosUsuario.materiales?.lata || 0
+                        )
+
+                };
+
+
+                if (
+                    materialesActuales[material] !==
+                    undefined
+                ) {
+
+                    materialesActuales[material] +=
+                        cantidad;
+
+                }
+
+
+                /* SUMAR PROGRESO AL USUARIO */
+
+                transaction.update(
+
+                    usuarioRef,
+
+                    {
+
+                        puntos:
+                            Number(
+                                datosUsuario.puntos || 0
+                            )
+                            +
+                            puntos,
+
+                        reciclados:
+                            Number(
+                                datosUsuario.reciclados || 0
+                            )
+                            +
+                            cantidad,
+
+                        co2:
+                            Number(
+                                datosUsuario.co2 || 0
+                            )
+                            +
+                            co2,
+
+                        materiales:
+                            materialesActuales
+
+                    }
+
+                );
+
+
+                /* MARCAR RECICLAJE APROBADO */
+
+                transaction.update(
+
+                    reciclajeRef,
+
+                    {
+
+                        estado:
+                            "aprobado",
+
+                        revisadoPor:
+                            usuarioActual.uid,
+
+                        revisadoEn:
+                            serverTimestamp()
+
+                    }
+
+                );
+
+            }
+
+        );
+
+
+        alert(
+            "✅ Reciclaje aprobado. Los EcoPuntos fueron entregados."
+        );
+
+
+        await recargarPanel();
+
+
+    } catch (error) {
+
+        console.error(
+            "🔥 Error aprobando reciclaje:",
+            error
+        );
+
+
+        alert(
+            "❌ No fue posible aprobar el reciclaje."
+        );
+
+
+        await recargarPanel();
+
+    }
+
+}
+
+
+
+/* =========================================
+   RECHAZAR RECICLAJE
+========================================= */
+
+async function rechazarReciclaje(
+    reciclaje
+) {
+
+    const confirmar =
+        confirm(
+            "¿Rechazar este reciclaje?\n\n" +
+            (reciclaje.materialNombre || "Material") +
+            "\nCantidad: " +
+            reciclaje.cantidad
+        );
+
+
+    if (!confirmar) {
+
+        await recargarPanel();
+
+        return;
+
+    }
+
+
+    try {
+
+        const reciclajeRef =
+            doc(
+                db,
+                "reciclajes",
+                reciclaje.id
+            );
+
+
+        await runTransaction(
+
+            db,
+
+            async function (transaction) {
+
+
+                const snapshot =
+                    await transaction.get(
+                        reciclajeRef
+                    );
+
+
+                if (!snapshot.exists()) {
+
+                    throw new Error(
+                        "El reciclaje no existe."
+                    );
+
+                }
+
+
+                const datos =
+                    snapshot.data();
+
+
+                if (
+                    datos.estado !==
+                    "pendiente"
+                ) {
+
+                    throw new Error(
+                        "Este reciclaje ya fue revisado."
+                    );
+
+                }
+
+
+                transaction.update(
+
+                    reciclajeRef,
+
+                    {
+
+                        estado:
+                            "rechazado",
+
+                        revisadoPor:
+                            usuarioActual.uid,
+
+                        revisadoEn:
+                            serverTimestamp()
+
+                    }
+
+                );
+
+            }
+
+        );
+
+
+        alert(
+            "❌ Reciclaje rechazado. No se entregaron EcoPuntos."
+        );
+
+
+        await recargarPanel();
+
+
+    } catch (error) {
+
+        console.error(
+            "🔥 Error rechazando reciclaje:",
+            error
+        );
+
+
+        alert(
+            "❌ No fue posible rechazar el reciclaje."
+        );
+
+
+        await recargarPanel();
+
+    }
+
+}
+
+
+
+/* =========================================
+   RECARGAR PANEL
+========================================= */
+
+async function recargarPanel() {
+
+    await Promise.all([
+
+        cargarUsuarios(),
+
+        cargarReciclajes()
+
+    ]);
+
+
+    calcularEstadisticas();
+
+    mostrarUsuarios();
+
+    mostrarReciclajes();
+
+    mostrarRanking();
+
+}
+/* =========================================
+   CREAR CELDA SEGURA
+========================================= */
+
+function agregarCelda(
+    fila,
+    texto
+) {
+
+
+    const celda =
+        document.createElement(
+            "td"
+        );
+
+
+    celda.textContent =
+        texto;
+
+
+    fila.appendChild(
+        celda
+    );
+
+}
+
+
+
+/* =========================================
+   OBTENER NOMBRE USUARIO
+========================================= */
+
+function obtenerNombreUsuario(
+    uid
+) {
+
+
+    const usuario =
+        usuarios.find(
+
+            function (
+                persona
+            ) {
+
+
+                return (
+                    persona.uid ===
+                    uid
+                );
+
+            }
+
+        );
+
+
+    return usuario?.nombre ||
+        "EcoUsuario";
+
+}
+
+
+
+/* =========================================
+   FECHA
+========================================= */
+
+function convertirFecha(
+    fecha
+) {
+
+
+    if (
+        fecha &&
+        typeof fecha.toDate ===
+        "function"
+    ) {
+
+
+        return fecha
+            .toDate()
+            .toLocaleString(
+                "es-CO"
+            );
+
+    }
+
+
+    return "Sin fecha";
+
+}
+
+
+
+/* =========================================
+   RANKING
+========================================= */
+
+function mostrarRanking() {
+
+
+    const contenedor =
+        document.getElementById(
+            "rankingList"
+        );
+
+
+    contenedor.innerHTML =
+        "";
+
+
+    const ranking =
+        [...usuarios]
+            .sort(
+
+                function (
+                    a,
+                    b
+                ) {
+
+
+                    return (
+
+                        Number(
+                            b.puntos || 0
+                        )
+
+                        -
+
+                        Number(
+                            a.puntos || 0
+                        )
+
+                    );
+
+                }
+
+            )
+            .slice(
+                0,
+                10
+            );
+
+
+    const medallas =
+        [
+            "🥇",
+            "🥈",
+            "🥉"
+        ];
+
+
+    ranking.forEach(
+
+        function (
+            usuario,
+            index
+        ) {
+
+
+            const fila =
+                document.createElement(
+                    "div"
+                );
+
+
+            fila.className =
+                "admin-ranking-row";
+
+
+            const posicion =
+                document.createElement(
+                    "div"
+                );
+
+
+            posicion.className =
+                "admin-ranking-position";
+
+
+            posicion.textContent =
+
+                medallas[index]
+
+                ||
+
+                String(
+                    index + 1
+                );
+
+
+            const nombre =
+                document.createElement(
+                    "strong"
+                );
+
+
+            nombre.textContent =
+                usuario.nombre ||
+                "EcoUsuario";
+
+
+            const puntos =
+                document.createElement(
+                    "strong"
+                );
+
+
+            puntos.className =
+                "admin-ranking-points";
+
+
+            puntos.textContent =
+
+                Number(
+                    usuario.puntos || 0
+                )
+
+                +
+
+                " pts";
+
+
+            fila.appendChild(
+                posicion
+            );
+
+
+            fila.appendChild(
+                nombre
+            );
+
+
+            fila.appendChild(
+                puntos
+            );
+
+
+            contenedor.appendChild(
+                fila
+            );
+
+        }
+
+    );
+
+
+    if (
+        ranking.length ===
+        0
+    ) {
+
+
+        const vacio =
+            document.createElement(
+                "div"
+            );
+
+
+        vacio.className =
+            "admin-empty";
+
+
+        vacio.textContent =
+            "No hay usuarios en el ranking.";
+
+
+        contenedor.appendChild(
+            vacio
+        );
+
+    }
+
+}
+
+
+
+/* =========================================
+   IR A ECOPUNTOS
+========================================= */
+
+document
+    .getElementById(
+        "goAppButton"
+    )
+    .addEventListener(
+
+        "click",
+
+        function () {
+
+
+            window.location.href =
+                "index.html";
+
+        }
+
+    );
+
+
+
+/* =========================================
+   MODO OSCURO
+========================================= */
+
+function aplicarOscuro() {
+
+
+    document
+        .body
+        .classList
+        .toggle(
+            "dark",
+            oscuro
+        );
+
+
+    darkButton.textContent =
+
+        oscuro
+
+        ?
+
+        "☀️"
+
+        :
+
+        "🌙";
+
+}
+
+
+darkButton.addEventListener(
+
+    "click",
+
+    function () {
+
+
+        oscuro =
+            !oscuro;
+
+
+        localStorage.setItem(
+
+            "ecoPuntosAdminOscuro",
+
+            String(
+                oscuro
+            )
+
+        );
+
+
+        aplicarOscuro();
+
+    }
+
+);
+
+
+
+/* =========================================
+   CERRAR SESIÓN
+========================================= */
+
+document
+    .getElementById(
+        "logoutButton"
+    )
+    .addEventListener(
+
+        "click",
+
+        async function () {
+
+
+            try {
+
+
+                await signOut(
+                    auth
+                );
+
+
+                localStorage.removeItem(
+                    "ecoPuntosCuentaV4"
+                );
+
+
+                localStorage.removeItem(
+                    "ecoPuntosSesionV4"
+                );
+
+
+                localStorage.removeItem(
+                    "ecoPuntosProgresoV4"
+                );
+
+
+                window.location.replace(
+                    "login.html"
+                );
+
+
+            } catch (error) {
+
+
+                console.error(
+                    "🔥 Error cerrando sesión:",
+                    error
+                );
+
+            }
+
+        }
+
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

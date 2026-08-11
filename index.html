@@ -1,0 +1,4012 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        EcoPuntos | Recicla hoy, recompensa el mañana
+    </title>
+
+
+    <!-- LEAFLET -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="styles.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="header">
+
+    <a
+        href="#inicio"
+        class="logo"
+    >
+        🌱 EcoPuntos
+    </a>
+
+
+    <nav>
+
+        <a href="#inicio">
+            Inicio
+        </a>
+
+        <a href="#funciona">
+            Cómo funciona
+        </a>
+
+        <a href="#reciclar">
+            Reciclar
+        </a>
+
+        <a href="#progreso">
+            Mi progreso
+        </a>
+
+        <a href="#historial">
+            Historial
+        </a>
+
+        <a href="#retos">
+            Retos
+        </a>
+
+        <a href="#ranking">
+            Ranking
+        </a>
+
+        <a href="#mapa">
+            Mapa
+        </a>
+
+        <a href="#ecobot">
+            EcoBot
+        </a>
+
+    </nav>
+
+
+    <div class="header-buttons">
+
+        <button
+            id="darkButton"
+            class="theme-button"
+            type="button"
+            title="Cambiar tema"
+        >
+            🌙
+        </button>
+
+
+        <button
+            id="logoutButton"
+            class="main-button logout"
+            type="button"
+        >
+            Salir
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     INICIO
+===================================================== -->
+
+<section
+    id="inicio"
+    class="hero"
+>
+
+    <div class="hero-content">
+
+        <div class="hero-icon">
+            ♻️
+        </div>
+
+
+        <p class="hero-label">
+            🌱 CAMPAÑA DE RECICLAJE
+        </p>
+
+
+        <h1>
+
+            Hola,
+
+            <span id="heroName">
+                EcoUsuario
+            </span>
+
+            👋
+
+        </h1>
+
+
+        <p class="hero-text">
+
+            Recicla, protege el planeta
+            y gana puntos por tus buenas acciones.
+
+        </p>
+
+
+        <a
+            href="#reciclar"
+            class="hero-button"
+        >
+            ♻️ Registrar reciclaje
+        </a>
+
+
+        <div class="hero-stats">
+
+            <article>
+
+                <strong id="communityRecycled">
+                    0
+                </strong>
+
+                <span>
+                    ♻️ Residuos reciclados
+                </span>
+
+            </article>
+
+
+            <article>
+
+                <strong id="communityParticipants">
+                    0
+                </strong>
+
+                <span>
+                    👥 Participantes
+                </span>
+
+            </article>
+
+
+            <article>
+
+                <strong id="communityCo2">
+                    0 kg
+                </strong>
+
+                <span>
+                    🌎 CO₂ estimado
+                </span>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CÓMO FUNCIONA
+===================================================== -->
+
+<section
+    id="funciona"
+    class="section soft-section"
+>
+
+    <div class="section-title">
+
+        <span>
+            ♻️ APRENDE Y RECICLA
+        </span>
+
+        <h2>
+            ¿Cómo funciona?
+        </h2>
+
+        <p>
+            Tres pasos sencillos para ayudar al planeta.
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+        <article class="card">
+
+            <div class="card-icon">
+                📦
+            </div>
+
+            <h3>
+                1. Recicla
+            </h3>
+
+            <p>
+                Separa correctamente los residuos aprovechables.
+            </p>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="card-icon">
+                📸
+            </div>
+
+            <h3>
+                2. Añade evidencia
+            </h3>
+
+            <p>
+                Puedes seleccionar una fotografía como referencia.
+            </p>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="card-icon">
+                ⭐
+            </div>
+
+            <h3>
+                3. Gana EcoPuntos
+            </h3>
+
+            <p>
+                Acumula puntos, niveles e insignias.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RECICLAR
+===================================================== -->
+
+<section
+    id="reciclar"
+    class="section"
+>
+
+    <div class="section-title">
+
+        <span>
+            📸 EVIDENCIA
+        </span>
+
+        <h2>
+            Registrar reciclaje
+        </h2>
+
+        <p>
+            Selecciona el material y la cantidad.
+        </p>
+
+    </div>
+
+
+    <div class="recycle-grid">
+
+        <div class="panel">
+
+            <form id="recycleForm">
+
+                <label for="material">
+                    Material
+                </label>
+
+
+                <select
+                    id="material"
+                    required
+                >
+
+                    <option value="plastico">
+                        Plástico — 10 puntos
+                    </option>
+
+                    <option value="papel">
+                        Papel — 5 puntos
+                    </option>
+
+                    <option value="carton">
+                        Cartón — 8 puntos
+                    </option>
+
+                    <option value="vidrio">
+                        Vidrio — 12 puntos
+                    </option>
+
+                    <option value="lata">
+                        Lata — 10 puntos
+                    </option>
+
+                </select>
+
+
+                <label for="cantidad">
+                    Cantidad
+                </label>
+
+
+                <input
+                    id="cantidad"
+                    type="number"
+                    min="1"
+                    max="100"
+                    value="1"
+                    required
+                >
+
+
+                <label for="descripcion">
+                    Descripción
+                </label>
+
+
+                <textarea
+                    id="descripcion"
+                    rows="4"
+                    placeholder="Ejemplo: Recogí cinco botellas plásticas..."
+                ></textarea>
+
+
+                <label for="foto">
+                    Fotografía
+                </label>
+
+
+                <input
+                    id="foto"
+                    type="file"
+                    accept="image/*"
+                >
+
+
+                <button
+                    id="recycleButton"
+                    type="submit"
+                    class="main-button full"
+                >
+                    ♻️ Registrar reciclaje
+                </button>
+
+            </form>
+
+
+            <div
+                id="recycleMessage"
+                class="notice hidden"
+            ></div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h3>
+                📷 Vista previa
+            </h3>
+
+
+            <div
+                id="photoPreview"
+                class="photo-preview"
+            >
+
+                <div>
+
+                    <span>
+                        📸
+                    </span>
+
+                    <p>
+                        Aquí aparecerá tu fotografía.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROGRESO
+===================================================== -->
+
+<section
+    id="progreso"
+    class="section soft-section"
+>
+
+    <div class="section-title">
+
+        <span>
+            📊 PANEL PERSONAL
+        </span>
+
+        <h2>
+            Mi progreso
+        </h2>
+
+    </div>
+
+
+    <div class="dashboard">
+
+        <article class="profile-card">
+
+            <div
+                id="avatar"
+                class="avatar"
+            >
+                E
+            </div>
+
+
+            <div>
+
+                <h3 id="profileName">
+                    EcoUsuario
+                </h3>
+
+                <p id="profileCity">
+                    Ciudad
+                </p>
+
+                <span
+                    id="level"
+                    class="level"
+                >
+                    🌱 Reciclador Novato
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <div class="stats-grid">
+
+            <article>
+
+                <span>
+                    ⭐
+                </span>
+
+                <strong id="points">
+                    0
+                </strong>
+
+                <p>
+                    EcoPuntos
+                </p>
+
+            </article>
+
+
+            <article>
+
+                <span>
+                    ♻️
+                </span>
+
+                <strong id="recycled">
+                    0
+                </strong>
+
+                <p>
+                    Objetos reciclados
+                </p>
+
+            </article>
+
+
+            <article>
+
+                <span>
+                    🌎
+                </span>
+
+                <strong id="co2">
+                    0 kg
+                </strong>
+
+                <p>
+                    CO₂ estimado
+                </p>
+
+            </article>
+
+
+            <article>
+
+                <span>
+                    🏅
+                </span>
+
+                <strong id="badgesCount">
+                    0
+                </strong>
+
+                <p>
+                    Insignias
+                </p>
+
+            </article>
+
+        </div>
+
+
+        <article class="progress-panel">
+
+            <div class="progress-info">
+
+                <div>
+
+                    <h3>
+                        Camino a EcoMaster
+                    </h3>
+
+                    <p id="nextReward">
+                        Te faltan 100 puntos.
+                    </p>
+
+                </div>
+
+
+                <strong id="progressPercent">
+                    0%
+                </strong>
+
+            </div>
+
+
+            <div class="progress-track">
+
+                <div
+                    id="progressBar"
+                    class="progress-bar"
+                ></div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     NUEVO: HISTORIAL
+===================================================== -->
+
+<section
+    id="historial"
+    class="section"
+>
+
+    <div class="section-title">
+
+        <span>
+            🧾 ACTIVIDAD
+        </span>
+
+        <h2>
+            Mis reciclajes
+        </h2>
+
+        <p>
+            Aquí aparecen tus últimos registros guardados en Firebase.
+        </p>
+
+    </div>
+
+
+    <div
+        id="historyList"
+        class="cards"
+    >
+
+        <article class="card">
+
+            <div class="card-icon">
+                ⏳
+            </div>
+
+            <h3>
+                Cargando historial...
+            </h3>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RETOS
+===================================================== -->
+
+<section
+    id="retos"
+    class="section soft-section"
+>
+
+    <div class="section-title">
+
+        <span>
+            🎯 MISIONES
+        </span>
+
+        <h2>
+            Retos ecológicos
+        </h2>
+
+        <p>
+            Completa retos y consigue puntos adicionales.
+        </p>
+
+    </div>
+
+
+    <div
+        id="challenges"
+        class="cards"
+    ></div>
+
+</section>
+
+
+
+<!-- =====================================================
+     INSIGNIAS
+===================================================== -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <span>
+            🏅 LOGROS
+        </span>
+
+        <h2>
+            Mis insignias
+        </h2>
+
+    </div>
+
+
+    <div
+        id="badges"
+        class="badge-grid"
+    ></div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RECOMPENSAS
+===================================================== -->
+
+<section class="section soft-section">
+
+    <div class="section-title">
+
+        <span>
+            🎁 PREMIOS
+        </span>
+
+        <h2>
+            Recompensas
+        </h2>
+
+    </div>
+
+
+    <div class="cards">
+
+        <article class="card">
+
+            <div class="card-icon">
+                🌳
+            </div>
+
+            <h3>
+                Árbol virtual
+            </h3>
+
+            <p>
+                100 EcoPuntos
+            </p>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="card-icon">
+                💧
+            </div>
+
+            <h3>
+                Botella reutilizable
+            </h3>
+
+            <p>
+                250 EcoPuntos
+            </p>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="card-icon">
+                👕
+            </div>
+
+            <h3>
+                Camiseta ecológica
+            </h3>
+
+            <p>
+                500 EcoPuntos
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RANKING
+===================================================== -->
+
+<section
+    id="ranking"
+    class="section"
+>
+
+    <div class="section-title">
+
+        <span>
+            🏆 COMUNIDAD
+        </span>
+
+        <h2>
+            Ranking EcoPuntos
+        </h2>
+
+        <p>
+            Clasificación de usuarios registrados.
+        </p>
+
+    </div>
+
+
+    <div
+        id="rankingList"
+        class="ranking"
+    ></div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MAPA
+===================================================== -->
+
+<section
+    id="mapa"
+    class="section soft-section"
+>
+
+    <div class="section-title">
+
+        <span>
+            🗺️ UBICACIÓN
+        </span>
+
+        <h2>
+            Puntos de reciclaje
+        </h2>
+
+    </div>
+
+
+    <div class="map-box">
+
+        <button
+            id="locationButton"
+            class="main-button"
+            type="button"
+        >
+            📍 Usar mi ubicación
+        </button>
+
+
+        <div id="map"></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ECOBOT
+===================================================== -->
+
+<section
+    id="ecobot"
+    class="section"
+>
+
+    <div class="section-title">
+
+        <span>
+            🤖 ASISTENTE ECOLÓGICO
+        </span>
+
+        <h2>
+            EcoBot
+        </h2>
+
+        <p>
+            Pregúntame sobre reciclaje, tus puntos o tu nivel.
+        </p>
+
+    </div>
+
+
+    <div class="chat-card">
+
+        <div
+            id="chatMessages"
+            class="chat-messages"
+        >
+
+            <div class="chat-message bot">
+
+                🤖 ¡Hola! Soy EcoBot 🌱.
+                Puedo ayudarte con plástico,
+                papel, cartón, vidrio,
+                latas, pilas, puntos,
+                niveles y recompensas.
+
+            </div>
+
+        </div>
+
+
+        <form
+            id="chatForm"
+            class="chat-form"
+        >
+
+            <input
+                id="chatInput"
+                type="text"
+                placeholder="Ej.: ¿Cuántos puntos tengo?"
+                autocomplete="off"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="main-button"
+            >
+                Enviar
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <h2>
+        🌱 EcoPuntos
+    </h2>
+
+    <p>
+        Recicla hoy, recompensa el mañana.
+    </p>
+
+</footer>
+
+
+
+<!-- =====================================================
+     LEAFLET
+===================================================== -->
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+></script>
+
+
+
+<!-- =====================================================
+     FIREBASE + ECOPUNTOS
+===================================================== -->
+
+<script type="module">
+
+
+/* =========================================================
+   FIREBASE
+========================================================= */
+
+import {
+    auth,
+    db
+} from "./firebase.js";
+
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
+
+import {
+    doc,
+    getDoc,
+    getDocs,
+    collection,
+    addDoc,
+    updateDoc,
+    increment,
+    serverTimestamp,
+    runTransaction,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+
+console.log(
+    "🔥 Index EcoPuntos conectado a Firebase"
+);
+
+
+/* =========================================================
+   MATERIALES
+========================================================= */
+
+const MATERIALES = {
+
+    plastico: {
+        nombre: "Plástico",
+        puntos: 10,
+        co2: 0.18,
+        icono: "🥤"
+    },
+
+    papel: {
+        nombre: "Papel",
+        puntos: 5,
+        co2: 0.08,
+        icono: "📄"
+    },
+
+    carton: {
+        nombre: "Cartón",
+        puntos: 8,
+        co2: 0.12,
+        icono: "📦"
+    },
+
+    vidrio: {
+        nombre: "Vidrio",
+        puntos: 12,
+        co2: 0.16,
+        icono: "🍾"
+    },
+
+    lata: {
+        nombre: "Lata",
+        puntos: 10,
+        co2: 0.20,
+        icono: "🥫"
+    }
+
+};
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+let usuarioFirebase = null;
+
+let cuenta = null;
+
+let mapa = null;
+
+let eventosConfigurados = false;
+
+
+let progreso = {
+
+    puntos: 0,
+
+    reciclados: 0,
+
+    co2: 0,
+
+    materiales: {
+        plastico: 0,
+        papel: 0,
+        carton: 0,
+        vidrio: 0,
+        lata: 0
+    },
+
+    retosReclamados: [],
+
+    oscuro: false
+
+};
+
+
+/* =========================================================
+   SESIÓN FIREBASE
+========================================================= */
+
+onAuthStateChanged(
+
+    auth,
+
+    async function (usuario) {
+
+
+        if (!usuario) {
+
+            console.log(
+                "❌ No existe sesión Firebase"
+            );
+
+
+            window.location.replace(
+                "login.html"
+            );
+
+
+            return;
+
+        }
+
+
+        usuarioFirebase =
+            usuario;
+
+
+        console.log(
+            "✅ Usuario autenticado:",
+            usuario.uid
+        );
+
+
+        try {
+
+            await cargarPerfil();
+
+            configurarEventos();
+
+            aplicarOscuro();
+
+            await actualizarPantalla();
+
+            iniciarMapa();
+
+
+            console.log(
+                "✅ EcoPuntos iniciado correctamente"
+            );
+
+        } catch (error) {
+
+            console.error(
+                "🔥 Error iniciando EcoPuntos:",
+                error
+            );
+
+
+            alert(
+                "No fue posible cargar tu perfil."
+            );
+
+        }
+
+    }
+
+);
+
+
+/* =========================================================
+   CARGAR PERFIL
+========================================================= */
+
+async function cargarPerfil() {
+
+    const referencia =
+        doc(
+            db,
+            "usuarios",
+            usuarioFirebase.uid
+        );
+
+
+    const documento =
+        await getDoc(
+            referencia
+        );
+
+
+    if (!documento.exists()) {
+
+        throw new Error(
+            "No existe el perfil del usuario."
+        );
+
+    }
+
+
+    const datos =
+        documento.data();
+
+
+    cuenta = {
+
+        uid:
+            usuarioFirebase.uid,
+
+        nombre:
+            datos.nombre ||
+            "EcoUsuario",
+
+        correo:
+            usuarioFirebase.email,
+
+        ciudad:
+            datos.ciudad ||
+            "Ciudad"
+
+    };
+
+
+    progreso = {
+
+        puntos:
+            Number(
+                datos.puntos || 0
+            ),
+
+        reciclados:
+            Number(
+                datos.reciclados || 0
+            ),
+
+        co2:
+            Number(
+                datos.co2 || 0
+            ),
+
+        materiales: {
+
+            plastico:
+                Number(
+                    datos.materiales?.plastico || 0
+                ),
+
+            papel:
+                Number(
+                    datos.materiales?.papel || 0
+                ),
+
+            carton:
+                Number(
+                    datos.materiales?.carton || 0
+                ),
+
+            vidrio:
+                Number(
+                    datos.materiales?.vidrio || 0
+                ),
+
+            lata:
+                Number(
+                    datos.materiales?.lata || 0
+                )
+
+        },
+
+        retosReclamados:
+            Array.isArray(
+                datos.retosReclamados
+            )
+            ?
+            datos.retosReclamados
+            :
+            [],
+
+        oscuro:
+            Boolean(
+                datos.oscuro
+            )
+
+    };
+
+
+    console.log(
+        "✅ Perfil cargado:",
+        datos
+    );
+
+}
+
+
+/* =========================================================
+   EVENTOS
+========================================================= */
+
+function configurarEventos() {
+
+    if (eventosConfigurados) {
+        return;
+    }
+
+
+    eventosConfigurados =
+        true;
+
+
+    configurarReciclaje();
+
+    configurarFoto();
+
+    configurarSalir();
+
+    configurarModoOscuro();
+
+    configurarEcoBot();
+
+}
+
+
+/* =========================================================
+   USUARIO
+========================================================= */
+
+function mostrarUsuario() {
+
+    if (!cuenta) {
+        return;
+    }
+
+
+    const primerNombre =
+        cuenta.nombre
+            .split(/\s+/)[0];
+
+
+    document
+        .getElementById(
+            "heroName"
+        )
+        .textContent =
+        primerNombre;
+
+
+    document
+        .getElementById(
+            "profileName"
+        )
+        .textContent =
+        cuenta.nombre;
+
+
+    document
+        .getElementById(
+            "profileCity"
+        )
+        .textContent =
+        cuenta.ciudad;
+
+
+    const iniciales =
+        cuenta.nombre
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(
+                function (palabra) {
+
+                    return palabra
+                        .charAt(0)
+                        .toUpperCase();
+
+                }
+            )
+            .join("");
+
+
+    document
+        .getElementById(
+            "avatar"
+        )
+        .textContent =
+        iniciales;
+
+}
+
+
+/* =========================================================
+   NIVEL
+========================================================= */
+
+function obtenerNivel() {
+
+    if (
+        progreso.puntos >= 1000
+    ) {
+
+        return "🏆 EcoMaster";
+
+    }
+
+
+    if (
+        progreso.puntos >= 600
+    ) {
+
+        return "🌎 Guardián del Planeta";
+
+    }
+
+
+    if (
+        progreso.puntos >= 300
+    ) {
+
+        return "🌳 Héroe Verde";
+
+    }
+
+
+    if (
+        progreso.puntos >= 100
+    ) {
+
+        return "🌿 EcoAprendiz";
+
+    }
+
+
+    return "🌱 Reciclador Novato";
+
+}
+
+
+/* =========================================================
+   RECOMPENSA
+========================================================= */
+
+function obtenerRecompensa() {
+
+    if (
+        progreso.puntos < 100
+    ) {
+
+        return (
+            "Te faltan " +
+            (100 - progreso.puntos) +
+            " puntos para el Árbol virtual."
+        );
+
+    }
+
+
+    if (
+        progreso.puntos < 250
+    ) {
+
+        return (
+            "Te faltan " +
+            (250 - progreso.puntos) +
+            " puntos para la botella reutilizable."
+        );
+
+    }
+
+
+    if (
+        progreso.puntos < 500
+    ) {
+
+        return (
+            "Te faltan " +
+            (500 - progreso.puntos) +
+            " puntos para la camiseta ecológica."
+        );
+
+    }
+
+
+    if (
+        progreso.puntos < 1000
+    ) {
+
+        return (
+            "Te faltan " +
+            (1000 - progreso.puntos) +
+            " puntos para llegar a EcoMaster."
+        );
+
+    }
+
+
+    return "🏆 ¡Has alcanzado EcoMaster!";
+
+}
+
+
+/* =========================================================
+   ACTUALIZAR PANTALLA
+========================================================= */
+
+async function actualizarPantalla() {
+
+    mostrarUsuario();
+
+
+    document
+        .getElementById(
+            "points"
+        )
+        .textContent =
+        progreso.puntos;
+
+
+    document
+        .getElementById(
+            "recycled"
+        )
+        .textContent =
+        progreso.reciclados;
+
+
+    document
+        .getElementById(
+            "co2"
+        )
+        .textContent =
+        progreso.co2.toFixed(1) +
+        " kg";
+
+
+    document
+        .getElementById(
+            "level"
+        )
+        .textContent =
+        obtenerNivel();
+
+
+    document
+        .getElementById(
+            "nextReward"
+        )
+        .textContent =
+        obtenerRecompensa();
+
+
+    const porcentaje =
+        Math.min(
+            progreso.puntos /
+            1000 *
+            100,
+            100
+        );
+
+
+    document
+        .getElementById(
+            "progressBar"
+        )
+        .style.width =
+        porcentaje + "%";
+
+
+    document
+        .getElementById(
+            "progressPercent"
+        )
+        .textContent =
+        Math.round(
+            porcentaje
+        )
+        +
+        "%";
+
+
+    mostrarRetos();
+
+    mostrarInsignias();
+
+
+    await Promise.all([
+        cargarRankingYComunidad(),
+        cargarHistorial()
+    ]);
+
+}
+
+
+/* =========================================================
+   NUEVO: HISTORIAL DE RECICLAJES
+========================================================= */
+
+async function cargarHistorial() {
+
+    const contenedor =
+        document.getElementById(
+            "historyList"
+        );
+
+
+    contenedor.innerHTML =
+        "";
+
+
+    try {
+
+        /*
+        Solo pedimos a Firestore los reciclajes
+        pertenecientes al usuario actual.
+        */
+
+        const consulta =
+            query(
+
+                collection(
+                    db,
+                    "reciclajes"
+                ),
+
+                where(
+                    "usuarioId",
+                    "==",
+                    usuarioFirebase.uid
+                )
+
+            );
+
+
+        const resultado =
+            await getDocs(
+                consulta
+            );
+
+
+        const reciclajes =
+            [];
+
+
+        resultado.forEach(
+            function (documento) {
+
+                reciclajes.push({
+
+                    id:
+                        documento.id,
+
+                    ...documento.data()
+
+                });
+
+            }
+        );
+
+
+        /*
+        Ordenamos por fecha aquí en JavaScript.
+        Así evitamos necesitar un índice compuesto
+        de Firestore por ahora.
+        */
+
+        reciclajes.sort(
+
+            function (a, b) {
+
+                const fechaA =
+                    a.fecha?.toMillis
+                        ?
+                        a.fecha.toMillis()
+                        :
+                        0;
+
+
+                const fechaB =
+                    b.fecha?.toMillis
+                        ?
+                        b.fecha.toMillis()
+                        :
+                        0;
+
+
+                return (
+                    fechaB -
+                    fechaA
+                );
+
+            }
+
+        );
+
+
+        if (
+            reciclajes.length === 0
+        ) {
+
+            const tarjeta =
+                document.createElement(
+                    "article"
+                );
+
+
+            tarjeta.className =
+                "card";
+
+
+            const icono =
+                document.createElement(
+                    "div"
+                );
+
+
+            icono.className =
+                "card-icon";
+
+
+            icono.textContent =
+                "♻️";
+
+
+            const titulo =
+                document.createElement(
+                    "h3"
+                );
+
+
+            titulo.textContent =
+                "Todavía no tienes reciclajes";
+
+
+            const texto =
+                document.createElement(
+                    "p"
+                );
+
+
+            texto.textContent =
+                "Registra tu primer reciclaje para comenzar tu historial.";
+
+
+            tarjeta.appendChild(
+                icono
+            );
+
+            tarjeta.appendChild(
+                titulo
+            );
+
+            tarjeta.appendChild(
+                texto
+            );
+
+
+            contenedor.appendChild(
+                tarjeta
+            );
+
+
+            return;
+
+        }
+
+
+        reciclajes
+            .slice(0, 20)
+            .forEach(
+
+                function (registro) {
+
+                    crearTarjetaHistorial(
+                        registro,
+                        contenedor
+                    );
+
+                }
+
+            );
+
+
+    } catch (error) {
+
+        console.error(
+            "🔥 Error cargando historial:",
+            error
+        );
+
+
+        const tarjeta =
+            document.createElement(
+                "article"
+            );
+
+
+        tarjeta.className =
+            "card";
+
+
+        const titulo =
+            document.createElement(
+                "h3"
+            );
+
+
+        titulo.textContent =
+            "⚠️ No se pudo cargar el historial";
+
+
+        const texto =
+            document.createElement(
+                "p"
+            );
+
+
+        texto.textContent =
+            "Comprueba la conexión con Firebase.";
+
+
+        tarjeta.appendChild(
+            titulo
+        );
+
+
+        tarjeta.appendChild(
+            texto
+        );
+
+
+        contenedor.appendChild(
+            tarjeta
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   CREAR TARJETA DE HISTORIAL
+========================================================= */
+
+function crearTarjetaHistorial(
+    registro,
+    contenedor
+) {
+
+    const tarjeta =
+        document.createElement(
+            "article"
+        );
+
+
+    tarjeta.className =
+        "card";
+
+
+    const material =
+        MATERIALES[
+            registro.material
+        ];
+
+
+    const icono =
+        document.createElement(
+            "div"
+        );
+
+
+    icono.className =
+        "card-icon";
+
+
+    icono.textContent =
+        material?.icono ||
+        "♻️";
+
+
+    const titulo =
+        document.createElement(
+            "h3"
+        );
+
+
+    titulo.textContent =
+        registro.materialNombre ||
+        material?.nombre ||
+        "Reciclaje";
+
+
+    const cantidad =
+        document.createElement(
+            "p"
+        );
+
+
+    cantidad.textContent =
+        "♻️ Cantidad: " +
+        Number(
+            registro.cantidad || 0
+        );
+
+
+    const puntos =
+        document.createElement(
+            "p"
+        );
+
+
+    puntos.textContent =
+        "⭐ +" +
+        Number(
+            registro.puntos || 0
+        )
+        +
+        " EcoPuntos";
+
+
+    const co2 =
+        document.createElement(
+            "p"
+        );
+
+
+    co2.textContent =
+        "🌎 CO₂ estimado: " +
+        Number(
+            registro.co2 || 0
+        ).toFixed(2)
+        +
+        " kg";
+
+
+    const fecha =
+        document.createElement(
+            "p"
+        );
+
+
+    if (
+        registro.fecha &&
+        typeof registro.fecha.toDate ===
+        "function"
+    ) {
+
+        fecha.textContent =
+            "📅 " +
+            registro.fecha
+                .toDate()
+                .toLocaleString(
+                    "es-CO"
+                );
+
+    } else {
+
+        fecha.textContent =
+            "📅 Fecha pendiente";
+
+    }
+
+
+    tarjeta.appendChild(
+        icono
+    );
+
+
+    tarjeta.appendChild(
+        titulo
+    );
+tarjeta.appendChild(
+    titulo
+);
+
+
+/* =========================================
+   ESTADO DEL RECICLAJE
+========================================= */
+
+const estado =
+    document.createElement(
+        "p"
+    );
+
+
+const estadoActual =
+    registro.estado ||
+    "aprobado";
+
+
+if (
+    estadoActual ===
+    "pendiente"
+) {
+
+    estado.textContent =
+        "🟡 Pendiente de aprobación";
+
+}
+
+
+else if (
+    estadoActual ===
+    "aprobado"
+) {
+
+    estado.textContent =
+        "🟢 Aprobado";
+
+}
+
+
+else if (
+    estadoActual ===
+    "rechazado"
+) {
+
+    estado.textContent =
+        "🔴 Rechazado";
+
+}
+
+
+else {
+
+    estado.textContent =
+        "⚪ Estado desconocido";
+
+}
+
+
+tarjeta.appendChild(
+    estado
+);
+
+
+tarjeta.appendChild(
+    cantidad
+);
+
+    tarjeta.appendChild(
+        cantidad
+    );
+
+
+    tarjeta.appendChild(
+        puntos
+    );
+
+
+    tarjeta.appendChild(
+        co2
+    );
+
+
+    tarjeta.appendChild(
+        fecha
+    );
+
+
+    if (
+        registro.descripcion
+    ) {
+
+        const descripcion =
+            document.createElement(
+                "p"
+            );
+
+
+        descripcion.textContent =
+            "📝 " +
+            registro.descripcion;
+
+
+        tarjeta.appendChild(
+            descripcion
+        );
+
+    }
+
+
+    if (
+        registro.tieneFoto
+    ) {
+
+        const foto =
+            document.createElement(
+                "p"
+            );
+
+
+        foto.textContent =
+            "📸 Se seleccionó evidencia fotográfica al registrar. La imagen no está almacenada en la nube.";
+
+
+        tarjeta.appendChild(
+            foto
+        );
+
+    }
+
+
+    contenedor.appendChild(
+        tarjeta
+    );
+
+}
+
+
+/* =========================================================
+   REGISTRAR RECICLAJE
+========================================================= */
+
+function configurarReciclaje() {
+
+    const formulario =
+        document.getElementById(
+            "recycleForm"
+        );
+
+
+    const boton =
+        document.getElementById(
+            "recycleButton"
+        );
+
+
+    formulario.addEventListener(
+
+        "submit",
+
+        async function (event) {
+
+            event.preventDefault();
+
+
+            const material =
+                document
+                    .getElementById(
+                        "material"
+                    )
+                    .value;
+
+
+            const cantidad =
+                Number(
+                    document
+                        .getElementById(
+                            "cantidad"
+                        )
+                        .value
+                );
+
+
+            const descripcion =
+                document
+                    .getElementById(
+                        "descripcion"
+                    )
+                    .value
+                    .trim();
+
+
+            const mensaje =
+                document
+                    .getElementById(
+                        "recycleMessage"
+                    );
+
+
+            if (
+                !MATERIALES[
+                    material
+                ]
+            ) {
+
+                return;
+
+            }
+
+
+            if (
+                !Number.isInteger(
+                    cantidad
+                )
+                ||
+                cantidad < 1
+                ||
+                cantidad > 100
+            ) {
+
+                mensaje.textContent =
+                    "❌ Introduce una cantidad válida.";
+
+
+                mensaje.className =
+                    "notice error";
+
+
+                return;
+
+            }
+
+
+            const puntosCalculados =
+                MATERIALES[
+                    material
+                ].puntos
+                *
+                cantidad;
+
+
+            const co2Calculado =
+                MATERIALES[
+                    material
+                ].co2
+                *
+                cantidad;
+
+
+            try {
+
+                boton.disabled =
+                    true;
+
+
+                boton.textContent =
+                    "Enviando...";
+
+
+                mensaje.textContent =
+                    "⏳ Enviando reciclaje para revisión...";
+
+
+                mensaje.className =
+                    "notice success";
+
+
+                await addDoc(
+
+                    collection(
+                        db,
+                        "reciclajes"
+                    ),
+
+                    {
+
+                        usuarioId:
+                            usuarioFirebase.uid,
+
+                        usuarioNombre:
+                            cuenta.nombre,
+
+                        material:
+                            material,
+
+                        materialNombre:
+                            MATERIALES[
+                                material
+                            ].nombre,
+
+                        cantidad:
+                            cantidad,
+
+                        puntos:
+                            puntosCalculados,
+
+                        co2:
+                            co2Calculado,
+
+                        descripcion:
+                            descripcion,
+
+                        tieneFoto:
+                            Boolean(
+                                document
+                                    .getElementById(
+                                        "foto"
+                                    )
+                                    .files[0]
+                            ),
+
+                        estado:
+                            "pendiente",
+
+                        revisadoPor:
+                            null,
+
+                        revisadoEn:
+                            null,
+
+                        fecha:
+                            serverTimestamp()
+
+                    }
+
+                );
+
+
+                console.log(
+                    "🟡 Reciclaje enviado como pendiente"
+                );
+
+
+                mensaje.textContent =
+                    "🟡 Reciclaje enviado. Está pendiente de aprobación. Si se aprueba, recibirás +" +
+                    puntosCalculados +
+                    " EcoPuntos.";
+
+
+                mensaje.className =
+                    "notice success";
+
+
+                formulario.reset();
+
+
+                document
+                    .getElementById(
+                        "cantidad"
+                    )
+                    .value =
+                    1;
+
+
+                document
+                    .getElementById(
+                        "photoPreview"
+                    )
+                    .innerHTML = `
+
+                        <div>
+
+                            <span>
+                                📸
+                            </span>
+
+                            <p>
+                                Aquí aparecerá tu fotografía.
+                            </p>
+
+                        </div>
+
+                    `;
+
+
+                await cargarHistorial();
+
+
+            } catch (error) {
+
+                console.error(
+                    "🔥 Error enviando reciclaje:",
+                    error
+                );
+
+
+                mensaje.textContent =
+                    "❌ No se pudo enviar el reciclaje.";
+
+
+                mensaje.className =
+                    "notice error";
+
+
+            } finally {
+
+                boton.disabled =
+                    false;
+
+
+                boton.textContent =
+                    "♻️ Registrar reciclaje";
+
+            }
+
+        }
+
+    );
+
+}
+
+/* =========================================================
+   FOTO
+========================================================= */
+
+function configurarFoto() {
+
+    const input =
+        document.getElementById(
+            "foto"
+        );
+
+
+    input.addEventListener(
+
+        "change",
+
+        function () {
+
+            const archivo =
+                this.files[0];
+
+
+            if (!archivo) {
+                return;
+            }
+
+
+            if (
+                !archivo.type
+                    .startsWith(
+                        "image/"
+                    )
+            ) {
+
+                alert(
+                    "Selecciona una imagen válida."
+                );
+
+
+                this.value =
+                    "";
+
+
+                return;
+
+            }
+
+
+            const lector =
+                new FileReader();
+
+
+            lector.onload =
+                function (event) {
+
+                    document
+                        .getElementById(
+                            "photoPreview"
+                        )
+                        .innerHTML = `
+
+                            <img
+                                src="${event.target.result}"
+                                alt="Evidencia del reciclaje"
+                            >
+
+                        `;
+
+                };
+
+
+            lector.readAsDataURL(
+                archivo
+            );
+
+        }
+
+    );
+
+}
+
+
+/* =========================================================
+   RETOS
+========================================================= */
+
+const RETOS = [
+
+    {
+
+        id:
+            "plastico5",
+
+        icono:
+            "🥤",
+
+        nombre:
+            "Reto de botellas",
+
+        descripcion:
+            "Recicla 5 elementos de plástico.",
+
+        objetivo:
+            5,
+
+        premio:
+            50,
+
+        actual:
+            function () {
+
+                return progreso
+                    .materiales
+                    .plastico;
+
+            }
+
+    },
+
+
+    {
+
+        id:
+            "carton5",
+
+        icono:
+            "📦",
+
+        nombre:
+            "Maestro del cartón",
+
+        descripcion:
+            "Recicla 5 elementos de cartón.",
+
+        objetivo:
+            5,
+
+        premio:
+            40,
+
+        actual:
+            function () {
+
+                return progreso
+                    .materiales
+                    .carton;
+
+            }
+
+    },
+
+
+    {
+
+        id:
+            "total15",
+
+        icono:
+            "🌱",
+
+        nombre:
+            "EcoConstancia",
+
+        descripcion:
+            "Registra 15 objetos reciclados.",
+
+        objetivo:
+            15,
+
+        premio:
+            75,
+
+        actual:
+            function () {
+
+                return progreso
+                    .reciclados;
+
+            }
+
+    }
+
+];
+
+
+/* =========================================================
+   MOSTRAR RETOS
+========================================================= */
+
+function mostrarRetos() {
+
+    const contenedor =
+        document.getElementById(
+            "challenges"
+        );
+
+
+    contenedor.innerHTML =
+        "";
+
+
+    RETOS.forEach(
+
+        function (reto) {
+
+            const actual =
+                Math.min(
+                    reto.actual(),
+                    reto.objetivo
+                );
+
+
+            const porcentaje =
+                Math.min(
+                    actual /
+                    reto.objetivo *
+                    100,
+                    100
+                );
+
+
+            const completado =
+                actual >=
+                reto.objetivo;
+
+
+            const reclamado =
+                progreso
+                    .retosReclamados
+                    .includes(
+                        reto.id
+                    );
+
+
+            const tarjeta =
+                document.createElement(
+                    "article"
+                );
+
+
+            tarjeta.className =
+                "card";
+
+
+            tarjeta.innerHTML = `
+
+                <div class="card-icon">
+                    ${reto.icono}
+                </div>
+
+                <h3>
+                    ${reto.nombre}
+                </h3>
+
+                <p>
+                    ${reto.descripcion}
+                </p>
+
+                <div class="challenge-progress">
+
+                    <small>
+                        ${actual}
+                        de
+                        ${reto.objetivo}
+                    </small>
+
+                    <div class="challenge-track">
+
+                        <div
+                            class="challenge-fill"
+                            style="width:${porcentaje}%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+                <button
+
+                    class="main-button full"
+
+                    type="button"
+
+                    ${
+                        !completado ||
+                        reclamado
+                            ?
+                            "disabled"
+                            :
+                            ""
+                    }
+
+                >
+
+                    ${
+                        reclamado
+                            ?
+                            "✅ Reclamado"
+                            :
+                            completado
+                                ?
+                                "Reclamar +" +
+                                reto.premio +
+                                " puntos"
+                                :
+                                "Aún no completado"
+                    }
+
+                </button>
+
+            `;
+
+
+            const boton =
+                tarjeta.querySelector(
+                    "button"
+                );
+
+
+            if (
+                completado &&
+                !reclamado
+            ) {
+
+                boton.addEventListener(
+
+                    "click",
+
+                    async function () {
+
+                        await reclamarReto(
+                            reto,
+                            boton
+                        );
+
+                    }
+
+                );
+
+            }
+
+
+            contenedor.appendChild(
+                tarjeta
+            );
+
+        }
+
+    );
+
+}
+
+
+/* =========================================================
+   RECLAMAR RETO
+========================================================= */
+
+async function reclamarReto(
+    reto,
+    boton
+) {
+
+    boton.disabled =
+        true;
+
+
+    try {
+
+        const usuarioRef =
+            doc(
+                db,
+                "usuarios",
+                usuarioFirebase.uid
+            );
+
+
+        const resultado =
+            await runTransaction(
+
+                db,
+
+                async function (
+                    transaction
+                ) {
+
+                    const snapshot =
+                        await transaction.get(
+                            usuarioRef
+                        );
+
+
+                    if (
+                        !snapshot.exists()
+                    ) {
+
+                        throw new Error(
+                            "El perfil no existe."
+                        );
+
+                    }
+
+
+                    const datos =
+                        snapshot.data();
+
+
+                    const reclamados =
+                        Array.isArray(
+                            datos.retosReclamados
+                        )
+                        ?
+                        datos.retosReclamados
+                        :
+                        [];
+
+
+                    if (
+                        reclamados.includes(
+                            reto.id
+                        )
+                    ) {
+
+                        return false;
+
+                    }
+
+
+                    let avance =
+                        0;
+
+
+                    if (
+                        reto.id ===
+                        "plastico5"
+                    ) {
+
+                        avance =
+                            Number(
+                                datos.materiales?.plastico || 0
+                            );
+
+                    }
+
+
+                    if (
+                        reto.id ===
+                        "carton5"
+                    ) {
+
+                        avance =
+                            Number(
+                                datos.materiales?.carton || 0
+                            );
+
+                    }
+
+
+                    if (
+                        reto.id ===
+                        "total15"
+                    ) {
+
+                        avance =
+                            Number(
+                                datos.reciclados || 0
+                            );
+
+                    }
+
+
+                    if (
+                        avance <
+                        reto.objetivo
+                    ) {
+
+                        throw new Error(
+                            "Reto todavía no completado."
+                        );
+
+                    }
+
+
+                    transaction.update(
+
+                        usuarioRef,
+
+                        {
+
+                            puntos:
+                                Number(
+                                    datos.puntos || 0
+                                )
+                                +
+                                reto.premio,
+
+                            retosReclamados:
+                                [
+                                    ...reclamados,
+                                    reto.id
+                                ]
+
+                        }
+
+                    );
+
+
+                    return true;
+
+                }
+
+            );
+
+
+        if (!resultado) {
+
+            alert(
+                "Este reto ya fue reclamado."
+            );
+
+
+            return;
+
+        }
+
+
+        await cargarPerfil();
+
+        await actualizarPantalla();
+
+
+        alert(
+            "🏆 Ganaste +" +
+            reto.premio +
+            " EcoPuntos."
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "🔥 Error reclamando reto:",
+            error
+        );
+
+
+        alert(
+            "No fue posible reclamar el reto."
+        );
+
+
+        boton.disabled =
+            false;
+
+    }
+
+}
+
+
+/* =========================================================
+   INSIGNIAS
+========================================================= */
+
+function mostrarInsignias() {
+
+    const insignias = [
+
+        {
+
+            icono:
+                "🌱",
+
+            nombre:
+                "Primer paso",
+
+            activa:
+                progreso.reciclados >=
+                1
+
+        },
+
+
+        {
+
+            icono:
+                "♻️",
+
+            nombre:
+                "Reciclador activo",
+
+            activa:
+                progreso.reciclados >=
+                10
+
+        },
+
+
+        {
+
+            icono:
+                "🌳",
+
+            nombre:
+                "Héroe Verde",
+
+            activa:
+                progreso.puntos >=
+                300
+
+        },
+
+
+        {
+
+            icono:
+                "🏆",
+
+            nombre:
+                "EcoMaster",
+
+            activa:
+                progreso.puntos >=
+                1000
+
+        }
+
+    ];
+
+
+    const contenedor =
+        document.getElementById(
+            "badges"
+        );
+
+
+    contenedor.innerHTML =
+        "";
+
+
+    let desbloqueadas =
+        0;
+
+
+    insignias.forEach(
+
+        function (insignia) {
+
+            if (
+                insignia.activa
+            ) {
+
+                desbloqueadas++;
+
+            }
+
+
+            contenedor.innerHTML += `
+
+                <article
+
+                    class="
+                        badge
+                        ${
+                            insignia.activa
+                                ?
+                                ""
+                                :
+                                "locked"
+                        }
+                    "
+
+                >
+
+                    <span>
+                        ${insignia.icono}
+                    </span>
+
+                    <h3>
+                        ${insignia.nombre}
+                    </h3>
+
+                    <p>
+
+                        ${
+                            insignia.activa
+                                ?
+                                "✅ Desbloqueada"
+                                :
+                                "🔒 Bloqueada"
+                        }
+
+                    </p>
+
+                </article>
+
+            `;
+
+        }
+
+    );
+
+
+    document
+        .getElementById(
+            "badgesCount"
+        )
+        .textContent =
+        desbloqueadas;
+
+}
+
+
+/* =========================================================
+   RANKING + COMUNIDAD
+========================================================= */
+
+async function cargarRankingYComunidad() {
+
+    try {
+
+        const resultado =
+            await getDocs(
+
+                collection(
+                    db,
+                    "usuarios"
+                )
+
+            );
+
+
+        const ranking =
+            [];
+
+
+        let recicladosComunidad =
+            0;
+
+
+        let co2Comunidad =
+            0;
+
+
+        resultado.forEach(
+
+            function (documento) {
+
+                const datos =
+                    documento.data();
+
+
+                ranking.push({
+
+                    uid:
+                        documento.id,
+
+                    nombre:
+                        datos.nombre ||
+                        "EcoUsuario",
+
+                    puntos:
+                        Number(
+                            datos.puntos || 0
+                        )
+
+                });
+
+
+                recicladosComunidad +=
+                    Number(
+                        datos.reciclados || 0
+                    );
+
+
+                co2Comunidad +=
+                    Number(
+                        datos.co2 || 0
+                    );
+
+            }
+
+        );
+
+
+        ranking.sort(
+
+            function (a, b) {
+
+                return (
+                    b.puntos -
+                    a.puntos
+                );
+
+            }
+
+        );
+
+
+        mostrarRanking(
+            ranking
+        );
+
+
+        document
+            .getElementById(
+                "communityParticipants"
+            )
+            .textContent =
+            ranking.length;
+
+
+        document
+            .getElementById(
+                "communityRecycled"
+            )
+            .textContent =
+            recicladosComunidad;
+
+
+        document
+            .getElementById(
+                "communityCo2"
+            )
+            .textContent =
+            co2Comunidad.toFixed(1)
+            +
+            " kg";
+
+
+    } catch (error) {
+
+        console.error(
+            "🔥 Error cargando ranking:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   MOSTRAR RANKING
+========================================================= */
+
+function mostrarRanking(
+    ranking
+) {
+
+    const contenedor =
+        document.getElementById(
+            "rankingList"
+        );
+
+
+    contenedor.innerHTML =
+        "";
+
+
+    const medallas =
+        [
+            "🥇",
+            "🥈",
+            "🥉"
+        ];
+
+
+    if (
+        ranking.length === 0
+    ) {
+
+        contenedor.innerHTML =
+            "<p>No hay usuarios en el ranking.</p>";
+
+
+        return;
+
+    }
+
+
+    ranking
+        .slice(0, 10)
+        .forEach(
+
+            function (
+                persona,
+                index
+            ) {
+
+                const soyYo =
+                    persona.uid ===
+                    usuarioFirebase.uid;
+
+
+                contenedor.innerHTML += `
+
+                    <div class="ranking-row">
+
+                        <div class="ranking-position">
+
+                            ${
+                                medallas[index]
+                                ||
+                                (
+                                    index +
+                                    1
+                                )
+                            }
+
+                        </div>
+
+
+                        <strong>
+
+                            ${persona.nombre}
+
+                            ${
+                                soyYo
+                                    ?
+                                    " · Tú"
+                                    :
+                                    ""
+                            }
+
+                        </strong>
+
+
+                        <strong>
+
+                            ${persona.puntos}
+                            pts
+
+                        </strong>
+
+                    </div>
+
+                `;
+
+            }
+
+        );
+
+}
+
+
+/* =========================================================
+   SALIR
+========================================================= */
+
+function configurarSalir() {
+
+    const boton =
+        document.getElementById(
+            "logoutButton"
+        );
+
+
+    boton.addEventListener(
+
+        "click",
+
+        async function () {
+
+            try {
+
+                boton.disabled =
+                    true;
+
+
+                boton.textContent =
+                    "Saliendo...";
+
+
+                await signOut(
+                    auth
+                );
+
+
+                localStorage.removeItem(
+                    "ecoPuntosCuentaV4"
+                );
+
+
+                localStorage.removeItem(
+                    "ecoPuntosSesionV4"
+                );
+
+
+                localStorage.removeItem(
+                    "ecoPuntosProgresoV4"
+                );
+
+
+                window.location.replace(
+                    "login.html"
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "🔥 Error cerrando sesión:",
+                    error
+                );
+
+
+                boton.disabled =
+                    false;
+
+
+                boton.textContent =
+                    "Salir";
+
+            }
+
+        }
+
+    );
+
+}
+
+
+/* =========================================================
+   MODO OSCURO
+========================================================= */
+
+const darkButton =
+    document.getElementById(
+        "darkButton"
+    );
+
+
+function aplicarOscuro() {
+
+    document
+        .body
+        .classList
+        .toggle(
+            "dark",
+            progreso.oscuro
+        );
+
+
+    darkButton.textContent =
+        progreso.oscuro
+            ?
+            "☀️"
+            :
+            "🌙";
+
+}
+
+
+function configurarModoOscuro() {
+
+    darkButton.addEventListener(
+
+        "click",
+
+        async function () {
+
+            progreso.oscuro =
+                !progreso.oscuro;
+
+
+            aplicarOscuro();
+
+
+            try {
+
+                await updateDoc(
+
+                    doc(
+                        db,
+                        "usuarios",
+                        usuarioFirebase.uid
+                    ),
+
+                    {
+
+                        oscuro:
+                            progreso.oscuro
+
+                    }
+
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "🔥 Error guardando modo oscuro:",
+                    error
+                );
+
+            }
+
+        }
+
+    );
+
+}
+
+
+/* =========================================================
+   ECOBOT
+========================================================= */
+
+function responderEcoBot(
+    pregunta
+) {
+
+    const texto =
+        pregunta
+            .toLowerCase()
+            .trim();
+
+
+    if (
+        texto.includes("hola")
+        ||
+        texto.includes("buenas")
+    ) {
+
+        return (
+            "👋 ¡Hola, " +
+            cuenta.nombre.split(" ")[0] +
+            "! Soy EcoBot. ¿Qué quieres aprender hoy?"
+        );
+
+    }
+
+
+    if (
+        texto.includes("punto")
+        ||
+        texto.includes("cuánto tengo")
+        ||
+        texto.includes("cuantos tengo")
+    ) {
+
+        return (
+            "⭐ Actualmente tienes " +
+            progreso.puntos +
+            " EcoPuntos."
+        );
+
+    }
+
+
+    if (
+        texto.includes("nivel")
+    ) {
+
+        return (
+            "🌱 Tu nivel actual es " +
+            obtenerNivel() +
+            "."
+        );
+
+    }
+
+
+    if (
+        texto.includes("recompensa")
+        ||
+        texto.includes("premio")
+    ) {
+
+        return (
+            "🎁 " +
+            obtenerRecompensa()
+        );
+
+    }
+
+
+    if (
+        texto.includes("historial")
+        ||
+        texto.includes("reciclajes")
+    ) {
+
+        return "🧾 Puedes consultar todos tus últimos registros en la sección Mis reciclajes.";
+
+    }
+
+
+    if (
+        texto.includes("plást")
+        ||
+        texto.includes("botella")
+    ) {
+
+        return "🥤 Vacía, limpia y seca los envases plásticos antes de reciclarlos.";
+
+    }
+
+
+    if (
+        texto.includes("papel")
+    ) {
+
+        return "📄 Mantén el papel limpio y seco.";
+
+    }
+
+
+    if (
+        texto.includes("cartón")
+        ||
+        texto.includes("carton")
+    ) {
+
+        return "📦 Aplasta las cajas y mantén el cartón limpio y seco.";
+
+    }
+
+
+    if (
+        texto.includes("vidrio")
+    ) {
+
+        return "🍾 Vacía los recipientes de vidrio y manipúlalos con cuidado.";
+
+    }
+
+
+    if (
+        texto.includes("lata")
+        ||
+        texto.includes("metal")
+    ) {
+
+        return "🥫 Limpia las latas antes de separarlas para reciclaje.";
+
+    }
+
+
+    if (
+        texto.includes("pila")
+        ||
+        texto.includes("bater")
+    ) {
+
+        return "🔋 Las pilas y baterías deben llevarse a puntos especiales de recolección.";
+
+    }
+
+
+    if (
+        texto.includes("qué puedo reciclar")
+        ||
+        texto.includes("que puedo reciclar")
+    ) {
+
+        return "♻️ Puedes registrar plástico, papel, cartón, vidrio y latas.";
+
+    }
+
+
+    if (
+        texto.includes("ranking")
+        ||
+        texto.includes("posición")
+        ||
+        texto.includes("posicion")
+    ) {
+
+        return "🏆 Consulta la sección Ranking para comparar tus EcoPuntos con los demás participantes.";
+
+    }
+
+
+    if (
+        texto.includes("gracias")
+    ) {
+
+        return "🌱 ¡Con gusto! Cada pequeña acción cuenta para cuidar el planeta.";
+
+    }
+
+
+    return "🤖 Puedo ayudarte con reciclaje, historial, plástico, papel, cartón, vidrio, latas, pilas, puntos, niveles y recompensas.";
+
+}
+
+
+/* =========================================================
+   CHAT
+========================================================= */
+
+function configurarEcoBot() {
+
+    document
+        .getElementById(
+            "chatForm"
+        )
+        .addEventListener(
+
+            "submit",
+
+            function (event) {
+
+                event.preventDefault();
+
+
+                const input =
+                    document
+                        .getElementById(
+                            "chatInput"
+                        );
+
+
+                const pregunta =
+                    input.value.trim();
+
+
+                if (!pregunta) {
+                    return;
+                }
+
+
+                agregarMensaje(
+                    pregunta,
+                    "usuario"
+                );
+
+
+                input.value =
+                    "";
+
+
+                setTimeout(
+
+                    function () {
+
+                        agregarMensaje(
+
+                            responderEcoBot(
+                                pregunta
+                            ),
+
+                            "bot"
+
+                        );
+
+                    },
+
+                    300
+
+                );
+
+            }
+
+        );
+
+}
+
+
+/* =========================================================
+   MENSAJES CHAT
+========================================================= */
+
+function agregarMensaje(
+    texto,
+    tipo
+) {
+
+    const chat =
+        document.getElementById(
+            "chatMessages"
+        );
+
+
+    const mensaje =
+        document.createElement(
+            "div"
+        );
+
+
+    mensaje.className =
+        tipo === "usuario"
+            ?
+            "chat-message user"
+            :
+            "chat-message bot";
+
+
+    mensaje.textContent =
+        texto;
+
+
+    chat.appendChild(
+        mensaje
+    );
+
+
+    chat.scrollTop =
+        chat.scrollHeight;
+
+}
+
+
+/* =========================================================
+   MAPA
+========================================================= */
+
+function iniciarMapa() {
+
+    if (mapa) {
+        return;
+    }
+
+
+    if (
+        typeof window.L ===
+        "undefined"
+    ) {
+
+        console.log(
+            "Leaflet no está disponible."
+        );
+
+
+        return;
+
+    }
+
+
+    mapa =
+        window.L
+            .map(
+                "map"
+            )
+            .setView(
+                [
+                    4.6486,
+                    -74.0837
+                ],
+                12
+            );
+
+
+    window.L
+        .tileLayer(
+
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+
+            {
+
+                maxZoom:
+                    19,
+
+                attribution:
+                    "&copy; OpenStreetMap"
+
+            }
+
+        )
+        .addTo(
+            mapa
+        );
+
+
+    const lugares = [
+
+        {
+
+            nombre:
+                "♻️ Punto EcoPuntos Centro",
+
+            coordenadas:
+                [
+                    4.6486,
+                    -74.0837
+                ]
+
+        },
+
+
+        {
+
+            nombre:
+                "🌱 Estación Verde",
+
+            coordenadas:
+                [
+                    4.6667,
+                    -74.0523
+                ]
+
+        },
+
+
+        {
+
+            nombre:
+                "🌎 Punto Circular",
+
+            coordenadas:
+                [
+                    4.6238,
+                    -74.1045
+                ]
+
+        }
+
+    ];
+
+
+    lugares.forEach(
+
+        function (lugar) {
+
+            window.L
+                .marker(
+                    lugar.coordenadas
+                )
+                .addTo(
+                    mapa
+                )
+                .bindPopup(
+                    lugar.nombre
+                );
+
+        }
+
+    );
+
+
+    document
+        .getElementById(
+            "locationButton"
+        )
+        .addEventListener(
+
+            "click",
+
+            function () {
+
+                if (
+                    !navigator.geolocation
+                ) {
+
+                    alert(
+                        "Tu navegador no permite obtener la ubicación."
+                    );
+
+
+                    return;
+
+                }
+
+
+                navigator.geolocation
+                    .getCurrentPosition(
+
+                        function (posicion) {
+
+                            const coordenadas = [
+
+                                posicion.coords.latitude,
+
+                                posicion.coords.longitude
+
+                            ];
+
+
+                            mapa.setView(
+                                coordenadas,
+                                15
+                            );
+
+
+                            window.L
+                                .marker(
+                                    coordenadas
+                                )
+                                .addTo(
+                                    mapa
+                                )
+                                .bindPopup(
+                                    "📍 Estás aproximadamente aquí."
+                                )
+                                .openPopup();
+
+                        },
+
+
+                        function () {
+
+                            alert(
+                                "No fue posible obtener tu ubicación."
+                            );
+
+                        }
+
+                    );
+
+            }
+
+        );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

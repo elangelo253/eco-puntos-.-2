@@ -1,0 +1,719 @@
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+
+:root {
+
+    --verde:
+        #2E7D32;
+
+    --verde-claro:
+        #66BB6A;
+
+    --verde-oscuro:
+        #14532D;
+
+    --fondo:
+        #F4F8F5;
+
+    --blanco:
+        #FFFFFF;
+
+    --texto:
+        #1F2923;
+
+    --texto-suave:
+        #66736A;
+
+    --borde:
+        #D7E4DA;
+
+    --rojo:
+        #842029;
+
+}
+
+
+body {
+
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        var(--fondo);
+
+    color:
+        var(--texto);
+
+}
+
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.auth {
+
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+}
+
+
+/* =========================================
+   LADO VERDE
+========================================= */
+
+.portada {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    padding: 10%;
+
+    color:
+        white;
+
+    background:
+
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(102, 187, 106, .55),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            135deg,
+            #14532D,
+            #2E7D32,
+            #43A047
+        );
+
+}
+
+
+/* HOJA DECORATIVA */
+
+.portada::after {
+
+    content:
+        "🍃";
+
+    position:
+        absolute;
+
+    right:
+        8%;
+
+    bottom:
+        8%;
+
+    font-size:
+        120px;
+
+    opacity:
+        .14;
+
+    transform:
+        rotate(-20deg);
+
+}
+
+
+/* LOGO */
+
+.logo-icono {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    width:
+        90px;
+
+    height:
+        90px;
+
+    margin-bottom:
+        25px;
+
+    border-radius:
+        28px;
+
+    background:
+        rgba(255, 255, 255, .14);
+
+    font-size:
+        50px;
+
+}
+
+
+/* ETIQUETA */
+
+.etiqueta {
+
+    margin:
+        0;
+
+    font-size:
+        13px;
+
+    font-weight:
+        bold;
+
+    letter-spacing:
+        2px;
+
+}
+
+
+/* TITULO */
+
+.portada h1 {
+
+    margin:
+        10px 0;
+
+    font-size:
+        clamp(
+            60px,
+            8vw,
+            105px
+        );
+
+    line-height:
+        .95;
+
+}
+
+
+/* FRASE */
+
+.frase {
+
+    max-width:
+        500px;
+
+    margin-top:
+        15px;
+
+    font-size:
+        23px;
+
+    line-height:
+        1.5;
+
+}
+
+
+/* BENEFICIOS */
+
+.beneficios {
+
+    margin-top:
+        25px;
+
+}
+
+
+.beneficios p {
+
+    margin:
+        9px 0;
+
+}
+
+
+/* =========================================
+   LADO FORMULARIO
+========================================= */
+
+.formulario-lado {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        45px;
+
+    background:
+        var(--blanco);
+
+}
+
+
+/* TARJETA */
+
+.auth-card {
+
+    width:
+        100%;
+
+    max-width:
+        480px;
+
+}
+
+
+/* MINI TITULO */
+
+.mini-titulo {
+
+    margin:
+        0;
+
+    color:
+        var(--verde);
+
+    font-size:
+        12px;
+
+    font-weight:
+        bold;
+
+    letter-spacing:
+        2px;
+
+}
+
+
+/* TITULO FORM */
+
+.auth-card h2 {
+
+    margin:
+        8px 0;
+
+    font-size:
+        42px;
+
+}
+
+
+/* DESCRIPCIÓN */
+
+.descripcion {
+
+    margin:
+        0 0 30px;
+
+    color:
+        var(--texto-suave);
+
+    line-height:
+        1.6;
+
+}
+
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+label {
+
+    display:
+        block;
+
+    margin-bottom:
+        7px;
+
+    font-weight:
+        bold;
+
+}
+
+
+input {
+
+    width:
+        100%;
+
+    padding:
+        14px;
+
+    border:
+        1px solid
+        var(--borde);
+
+    border-radius:
+        12px;
+
+    outline:
+        none;
+
+    font-size:
+        15px;
+
+    transition:
+        .2s;
+
+}
+
+
+input:focus {
+
+    border-color:
+        var(--verde-claro);
+
+    box-shadow:
+
+        0 0 0 4px
+        rgba(102, 187, 106, .14);
+
+}
+
+
+/* ESPACIO CORREO */
+
+#correo,
+#nombre,
+#ciudad {
+
+    margin-bottom:
+        20px;
+
+}
+
+
+/* =========================================
+   CONTRASEÑA
+========================================= */
+
+.password-caja {
+
+    position:
+        relative;
+
+    margin-bottom:
+        22px;
+
+}
+
+
+.password-caja input {
+
+    padding-right:
+        52px;
+
+}
+
+
+.ver-password {
+
+    position:
+        absolute;
+
+    top:
+        50%;
+
+    right:
+        12px;
+
+    transform:
+        translateY(-50%);
+
+    border:
+        none;
+
+    cursor:
+        pointer;
+
+    background:
+        transparent;
+
+    font-size:
+        19px;
+
+}
+
+
+/* =========================================
+   BOTÓN
+========================================= */
+
+.boton {
+
+    width:
+        100%;
+
+    padding:
+        14px;
+
+    border:
+        none;
+
+    border-radius:
+        12px;
+
+    cursor:
+        pointer;
+
+    color:
+        white;
+
+    background:
+        var(--verde);
+
+    font-size:
+        16px;
+
+    font-weight:
+        bold;
+
+    transition:
+        .2s;
+
+}
+
+
+.boton:hover {
+
+    transform:
+        translateY(-2px);
+
+    background:
+        #256729;
+
+    box-shadow:
+
+        0 10px 25px
+        rgba(46, 125, 50, .20);
+
+}
+
+
+/* =========================================
+   MENSAJES
+========================================= */
+
+.mensaje {
+
+    display:
+        none;
+
+    margin-top:
+        18px;
+
+    padding:
+        14px;
+
+    border-radius:
+        11px;
+
+    text-align:
+        center;
+
+}
+
+
+.mensaje.error {
+
+    display:
+        block;
+
+    color:
+        #842029;
+
+    background:
+        #F8D7DA;
+
+}
+
+
+.mensaje.correcto {
+
+    display:
+        block;
+
+    color:
+        #155724;
+
+    background:
+        #DFF3E3;
+
+}
+
+
+/* =========================================
+   CAMBIAR LOGIN / REGISTRO
+========================================= */
+
+.cambiar-pagina {
+
+    margin-top:
+        25px;
+
+    text-align:
+        center;
+
+    color:
+        var(--texto-suave);
+
+}
+
+
+.cambiar-pagina a {
+
+    color:
+        var(--verde);
+
+    font-weight:
+        bold;
+
+    text-decoration:
+        none;
+
+}
+
+
+.cambiar-pagina a:hover {
+
+    text-decoration:
+        underline;
+
+}
+
+
+/* =========================================
+   NOTA
+========================================= */
+
+.nota {
+
+    margin-top:
+        20px;
+
+    color:
+        var(--texto-suave);
+
+    text-align:
+        center;
+
+    font-size:
+        12px;
+
+}
+
+
+/* =========================================
+   CELULAR
+========================================= */
+
+@media
+(max-width: 850px) {
+
+    .auth {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .portada {
+
+        min-height:
+            38vh;
+
+        align-items:
+            center;
+
+        padding:
+            50px 25px;
+
+        text-align:
+            center;
+
+    }
+
+
+    .portada h1 {
+
+        font-size:
+            55px;
+
+    }
+
+
+    .logo-icono {
+
+        width:
+            70px;
+
+        height:
+            70px;
+
+        margin-bottom:
+            15px;
+
+        font-size:
+            38px;
+
+    }
+
+
+    .frase {
+
+        font-size:
+            18px;
+
+    }
+
+
+    .beneficios {
+
+        display:
+            none;
+
+    }
+
+
+    .formulario-lado {
+
+        padding:
+            50px 25px;
+
+    }
+
+
+    .auth-card h2 {
+
+        font-size:
+            34px;
+
+    }
+
+}
